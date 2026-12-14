@@ -7,8 +7,8 @@
 <text x="40" y="133" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#65718a">ĐÃ CÓ: CSV, Pandas, nhật ký, hash nguồn, KPI, HTML  |  BỔ SUNG: kho phiên bản, SQLite, crawler, ML</text>
 <rect x="40" y="160" width="480" height="270" rx="16" fill="#ffffff" stroke="#244e9c" stroke-width="2"/>
 <text x="62" y="201" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#244e9c">1. NGUỒN — nguồn nào cho trường nào?</text>
-<text x="62" y="242" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">DataGoc/02…csv: danh mục cửa hàng</text>
-<text x="62" y="267" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">DataGoc/DULIEUTHO.csv: vận hành tháng</text>
+<text x="62" y="242" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">CSV_DangSuDung/DataGoc/02…csv: danh mục cửa hàng</text>
+<text x="62" y="267" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">CSV_DangSuDung/DataGoc/DULIEUTHO.csv: vận hành tháng</text>
 <text x="62" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Bán hàng/cửa hàng hiện tại: mô phỏng</text>
 <text x="62" y="317" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Cấu hình JSON: menu + vị trí giả định</text>
 <text x="62" y="342" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Website KFC: chỉ thực đơn công khai</text>
@@ -25,7 +25,7 @@
 <text x="582" y="392" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Ghi rõ nguồn mô phỏng / công khai / POS</text>
 <rect x="1130" y="160" width="530" height="270" rx="16" fill="#fffaf0" stroke="#956516" stroke-width="2"/>
 <text x="1152" y="201" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#956516">3. BẢN THÔ VÀ TỆP TẠM — ổ đĩa</text>
-<text x="1152" y="242" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">DataGoc/archive/&lt;run_id&gt;/ [đề xuất]</text>
+<text x="1152" y="242" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">CSV_DangSuDung/DataGoc/archive/&lt;run_id&gt;/ [đề xuất]</text>
 <text x="1152" y="267" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Giữ CSV/HTML/JSON nhận đủ, không sửa</text>
 <text x="1152" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Manifest: nguồn + thời gian + hash</text>
 <text x="1152" y="317" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#28334b">Staging/&lt;run_id&gt;/*.part [đề xuất]</text>
@@ -49,14 +49,14 @@
 <text x="702" y="541" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#244e9c">5. LƯU DỮ LIỆU SẠCH / KHO PHÂN TÍCH / NHẬT KÝ — ổ đĩa</text>
 <rect x="700" y="570" width="300" height="218" rx="16" fill="#ffffff" stroke="#244e9c" stroke-width="2"/>
 <text x="722" y="611" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#244e9c">Bảng sạch</text>
-<text x="722" y="650" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">DataSach/versions/</text>
+<text x="722" y="650" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">CSV_DangSuDung/DataSach/versions/</text>
 <text x="722" y="675" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">&lt;run_id&gt;/DULIEUSACH.csv</text>
 <text x="722" y="700" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">Khóa: cửa hàng–tháng</text>
 <text x="722" y="725" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">Bản sạch đã kiểm tra</text>
 <text x="722" y="750" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">CSV đã có; phiên bản bổ sung</text>
 <rect x="1020" y="570" width="300" height="218" rx="16" fill="#ffffff" stroke="#244e9c" stroke-width="2"/>
 <text x="1042" y="611" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#244e9c">Dimension / Fact / KPI</text>
-<text x="1042" y="650" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">DataPhantich/versions/</text>
+<text x="1042" y="650" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">CSV_DangSuDung/DataPhantich/versions/</text>
 <text x="1042" y="675" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">&lt;run_id&gt;/</text>
 <text x="1042" y="700" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">Dim_Store / Date / Menu</text>
 <text x="1042" y="725" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#28334b">Fact vận hành / kênh / món</text>

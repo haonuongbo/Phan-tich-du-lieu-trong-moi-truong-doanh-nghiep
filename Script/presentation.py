@@ -39,11 +39,11 @@ def report_content(tables, quality):
         ("1. Mục tiêu và phạm vi", [
             "Thiết kế hệ thống phân tích doanh thu KFC tại TP.HCM theo tài liệu THIẾT KẾ HỆ THỐNG.docx: quản lý nguồn → làm sạch bằng Pandas → tính KPI → cung cấp dữ liệu Power BI → báo cáo và đề xuất.",
             f"Nguồn cửa hàng: {quality['nguon_cua_hang']}. Nguồn vận hành: {quality['nguon_van_hanh']}. Phạm vi {quality['tu_thang']} đến {quality['den_thang']}; {quality['so_dong_sach']} bản ghi cửa hàng–tháng, {quality['so_cua_hang']} cửa hàng hư cấu.",
-            "Hai CSV nguồn đang có trong DataGoc chứa dữ liệu thô có lỗi; pipeline làm sạch trực tiếp và không dùng KPI có sẵn làm nguồn."]),
+            "Hai CSV nguồn đang có trong CSV_DangSuDung/DataGoc chứa dữ liệu thô có lỗi; pipeline làm sạch trực tiếp và không dùng KPI có sẵn làm nguồn."]),
         ("2. Kiến trúc và xử lý dữ liệu", [
-            "Pipeline đọc hai nguồn thô trong DataGoc. DataSach/DULIEUSACH.csv là một tệp sạch duy nhất, gộp vận hành và thuộc tính cửa hàng. DataPhantich chứa mô hình sao và bảng KPI dùng cho dashboard.",
+            "Pipeline đọc hai nguồn thô trong CSV_DangSuDung/DataGoc rồi tạo CSV_DangSuDung/DataSach/DULIEUSACH.csv. Dashboard dùng DULIEUSACH.csv cho các trang Tổng quan, Cửa hàng và Chi phí & lợi nhuận; hai CSV trong CSV_DangSuDung/DataMenuMoPhong cấp dữ liệu cho trang Menu. CSV_DangSuDung/DataPhantich là đầu ra mô hình sao/KPI phục vụ Power BI.",
             "Mỗi dòng Fact_Operation là một cửa hàng trong một tháng; khóa ghép store_id + thang. Fact_Channel có thêm khóa kenh. Chiều thời gian liên tục theo ngày, quan hệ một–nhiều, lọc một chiều từ dimension sang fact.",
-            f"Nguồn có {quality['so_dong_nguon_cua_hang']} dòng cửa hàng và {quality['so_dong_nguon']} dòng vận hành. Loại {quality['cua_hang_trung_hoan_toan_da_bo']} + {quality['van_hanh_trung_hoan_toan_da_bo']} dòng trùng và {quality['so_dong_loi_cua_hang']} + {quality['so_dong_loi_van_hanh']} dòng lỗi không thể phục hồi. Xem nhat_ky_lam_sach.csv và dong_bi_loai.csv.",
+            f"Nguồn có {quality['so_dong_nguon_cua_hang']} dòng cửa hàng và {quality['so_dong_nguon']} dòng vận hành. Loại {quality['cua_hang_trung_hoan_toan_da_bo']} + {quality['van_hanh_trung_hoan_toan_da_bo']} dòng trùng và {quality['so_dong_loi_cua_hang']} + {quality['so_dong_loi_van_hanh']} dòng lỗi không thể phục hồi. Xem CSV_DangSuDung/BaoCao/nhat_ky_lam_sach.csv và CSV_DangSuDung/BaoCao/dong_bi_loai.csv.",
             "CSV ngày nguồn dùng tháng/ngày/năm, chuẩn hóa thành YYYY-MM-DD. Tiền là VND; tỷ lệ lưu 0–1. Tính lại doanh thu = số đơn × AOV từng kênh; đối chiếu với cột có sẵn, dung sai 1 VND và 1e-8 cho tỷ lệ do làm tròn nguồn.",
             f"Chất lượng sau làm sạch: {quality['trang_thai']}. Đối chiếu {quality['so_dong_doi_chieu_cong_thuc']} dòng sạch; cột dẫn xuất sai hoặc thiếu được tính lại từ số đơn, AOV và chi phí. Có {quality['so_o_da_sua']} lượt sửa/chuẩn hóa ô có nhật ký; không điền số 0 thay cho dữ liệu thiếu."]),
         ("3. Định nghĩa KPI", [
@@ -75,10 +75,36 @@ def report_content(tables, quality):
     return sections
 
 
-def generate_dashboard(tables, quality, project=ROOT):
+def generate_dashboard(project=ROOT):
     project = Path(project)
-    payload = {"fact": json.loads(tables['Fact_Operation'].to_json(orient='records',date_format='iso')),
-               "stores": json.loads(tables['Dim_Store'].to_json(orient='records',date_format='iso'))}
+    clean_path = project / 'CSV_DangSuDung' / 'DataSach' / 'DULIEUSACH.csv'
+    clean = pd.read_csv(clean_path, parse_dates=['thang'])
+    # The operational dashboard pages use the cleaned store-month dataset as their single source.
+    fact_columns = [
+        'thang', 'nam', 'quy', 'store_id',
+        'luong_VND', 'thue_VND', 'khac_VND', 'khau_hao_VND',
+        'DT_tai_quan', 'DT_nen_tang', 'DT_online_rieng', 'DT_tong', 'tong_don',
+        'gia_von_VND', 'phi_nen_tang_VND', 'phi_nhuong_quyen_VND',
+        'loi_nhuan_gop', 'LN_van_hanh_mo_hinh', 'bien_LN_van_hanh',
+    ]
+    missing = [column for column in fact_columns if column not in clean.columns]
+    if missing:
+        raise ValueError(f"DULIEUSACH.csv thiếu cột cần cho dashboard: {', '.join(missing)}")
+    fact = clean.loc[:, fact_columns].copy()
+    store_columns = ['store_id', 'khu_vuc_gia_dinh', 'loai_vi_tri_gia_dinh']
+    missing_store = [column for column in store_columns if column not in clean.columns]
+    if missing_store:
+        raise ValueError(f"DULIEUSACH.csv thiếu cột cửa hàng cần cho dashboard: {', '.join(missing_store)}")
+    stores = clean.loc[:, store_columns].drop_duplicates().sort_values('store_id')
+    if stores['store_id'].duplicated().any():
+        raise ValueError('Thông tin cửa hàng không nhất quán giữa các tháng trong DULIEUSACH.csv.')
+    menu_dir = project / 'CSV_DangSuDung' / 'DataMenuMoPhong'
+    menu_fact = pd.read_csv(menu_dir / 'Fact_Menu_Thang_MoPhong.csv')
+    menu_dim = pd.read_csv(menu_dir / 'Dim_Menu_MoPhong.csv')
+    payload = {"fact": json.loads(fact.to_json(orient='records',date_format='iso')),
+               "stores": json.loads(stores.to_json(orient='records',date_format='iso')),
+               "menuFact": json.loads(menu_fact.to_json(orient='records')),
+               "menuDim": json.loads(menu_dim.to_json(orient='records'))}
     template = (project / 'Script/dashboard.html').read_text(encoding='utf-8')
     (project / 'BaoCao/dashboard.html').write_text(template.replace('__PAYLOAD__',json.dumps(payload,ensure_ascii=False).replace('</','<\\/')),encoding='utf-8')
 
@@ -91,7 +117,7 @@ def generate(tables, quality, project=ROOT):
     for title, paragraphs in sections:
         text += "## " + title + "\n\n" + "\n\n".join(paragraphs) + "\n\n"
     (report_dir / "BaoCao_PhanTich.md").write_text(text, encoding="utf-8")
-    generate_dashboard(tables, quality, project)
+    generate_dashboard(project)
 
     doc = Document()
     doc.styles["Normal"].font.name = "Calibri"

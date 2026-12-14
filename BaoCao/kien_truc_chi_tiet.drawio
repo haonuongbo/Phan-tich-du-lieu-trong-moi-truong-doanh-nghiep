@@ -10,10 +10,10 @@
         <mxCell id="text3" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=23.0;fontColor=#244e9c;fontStyle=1;" value="1. NGUỒN — nguồn nào cho trường nào?" vertex="1">
           <mxGeometry height="30" width="456" x="22" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="text4" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="DataGoc/02…csv: danh mục cửa hàng" vertex="1">
+        <mxCell id="text4" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="CSV_DangSuDung/DataGoc/02…csv: danh mục cửa hàng" vertex="1">
           <mxGeometry height="25" width="446" x="22" y="64" as="geometry" />
         </mxCell>
-        <mxCell id="text5" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="DataGoc/DULIEUTHO.csv: vận hành tháng" vertex="1">
+        <mxCell id="text5" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="CSV_DangSuDung/DataGoc/DULIEUTHO.csv: vận hành tháng" vertex="1">
           <mxGeometry height="25" width="446" x="22" y="89" as="geometry" />
         </mxCell>
         <mxCell id="text6" parent="box0" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="Bán hàng/cửa hàng hiện tại: mô phỏng" vertex="1">
@@ -55,7 +55,7 @@
         <mxCell id="text19" parent="box2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=23.0;fontColor=#956516;fontStyle=1;" value="3. BẢN THÔ VÀ TỆP TẠM — ổ đĩa" vertex="1">
           <mxGeometry height="30" width="496" x="22" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="text20" parent="box2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="DataGoc/archive/&amp;lt;run_id&amp;gt;/ [đề xuất]" vertex="1">
+        <mxCell id="text20" parent="box2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="CSV_DangSuDung/DataGoc/archive/&amp;lt;run_id&amp;gt;/ [đề xuất]" vertex="1">
           <mxGeometry height="25" width="496" x="22" y="64" as="geometry" />
         </mxCell>
         <mxCell id="text21" parent="box2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=18.0;fontColor=#28334b;fontStyle=0;" value="Giữ CSV/HTML/JSON nhận đủ, không sửa" vertex="1">
@@ -124,7 +124,7 @@
         <mxCell id="text40" parent="box5" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=23.0;fontColor=#244e9c;fontStyle=1;" value="Bảng sạch" vertex="1">
           <mxGeometry height="30" width="266" x="22" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="text41" parent="box5" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="DataSach/versions/" vertex="1">
+        <mxCell id="text41" parent="box5" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="CSV_DangSuDung/DataSach/versions/" vertex="1">
           <mxGeometry height="23" width="266" x="22" y="64" as="geometry" />
         </mxCell>
         <mxCell id="text42" parent="box5" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="&amp;lt;run_id&amp;gt;/DULIEUSACH.csv" vertex="1">
@@ -145,7 +145,7 @@
         <mxCell id="text46" parent="box6" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=23.0;fontColor=#244e9c;fontStyle=1;" value="Dimension / Fact / KPI" vertex="1">
           <mxGeometry height="30" width="266" x="22" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="text47" parent="box6" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="DataPhantich/versions/" vertex="1">
+        <mxCell id="text47" parent="box6" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="CSV_DangSuDung/DataPhantich/versions/" vertex="1">
           <mxGeometry height="23" width="266" x="22" y="64" as="geometry" />
         </mxCell>
         <mxCell id="text48" parent="box6" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;overflow=visible;spacing=0;fontFamily=Segoe UI;fontSize=16.0;fontColor=#28334b;fontStyle=0;" value="&amp;lt;run_id&amp;gt;/" vertex="1">

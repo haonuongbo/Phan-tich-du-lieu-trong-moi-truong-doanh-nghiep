@@ -12,7 +12,7 @@ from menu_area import extend,NOTE
 class MenuTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        stores,fact = load_clean(ROOT/'DataGoc',{})
+        stores,fact = load_clean(ROOT/'CSV_DangSuDung/DataGoc',{})
         cls.tables = extend(build_tables(stores,fact),ROOT)
 
     def test_reconcile_all_channels_and_years(self):

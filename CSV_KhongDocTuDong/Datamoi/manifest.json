@@ -4,7 +4,7 @@
   "pham_vi_ban_hang": "2023-01 den 2025-12",
   "ngay_tra_cuu_menu": "2026-10-11",
   "nhan": "Bán hàng và cửa hàng: MO_PHONG; thông tin áp dụng cho toàn bộ dataset và được công bố ở manifest/README, không lặp trong từng dòng CSV. Thực đơn: CONG_KHAI.",
-  "nguon_chinh": "Hai CSV trong DataGoc; không dùng DataSach hoặc DataPhantich làm đầu vào.",
+  "nguon_chinh": "Hai CSV trong CSV_DangSuDung/DataGoc; không dùng CSV_DangSuDung/DataSach hoặc CSV_DangSuDung/DataPhantich làm đầu vào.",
   "nguon_menu": "https://kfcvietnam.com.vn/order/delivery",
   "gioi_han_menu": "Chưa chọn cửa hàng; ngày tra cứu không phải ngày hiệu lực. Không dùng giá 2026 cho số bán 2023–2025. Không xác nhận giá thanh toán.",
   "rows": {

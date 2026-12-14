@@ -1,6 +1,6 @@
 # Dataset bán hàng mô phỏng và thực đơn công khai
 
-Dataset này phục vụ thực hành làm sạch, phân tích xu hướng và trực quan hóa bán hàng. Phần bán hàng và danh mục cửa hàng kế thừa mô phỏng trong DataGoc; phần thực đơn có nguồn công khai. Không có dữ liệu nội bộ thật của KFC về số đơn, doanh thu hoặc chi phí trong bộ này.
+Dataset này phục vụ thực hành làm sạch, phân tích xu hướng và trực quan hóa bán hàng. Phần bán hàng và danh mục cửa hàng kế thừa mô phỏng trong CSV_DangSuDung/DataGoc; phần thực đơn có nguồn công khai. Không có dữ liệu nội bộ thật của KFC về số đơn, doanh thu hoặc chi phí trong bộ này.
 
 ## Bắt đầu với tệp nào?
 
@@ -25,19 +25,19 @@ Tất cả CSV dùng UTF-8 có BOM, dấu phẩy phân cột, dấu chấm thậ
 - `ma_mau_thu_thap` là mã WEB do người xây dựng bộ dữ liệu đặt để truy vết, không phải mã sản phẩm KFC.
 - `ngay_tra_cuu` là ngày kiểm tra nguồn, không xác nhận ngày bắt đầu hiệu lực của giá. Dữ liệu công khai có thể thay đổi hoặc chỉ mục có độ trễ.
 
-Hai phần có giai đoạn khác nhau. Không nối thực đơn 2026 vào số bán mô phỏng 2023–2025 để tuyên bố doanh thu lịch sử hay số lượng món thực tế. Không có khóa để gán doanh số cho từng món vì nguồn DataGoc không cung cấp điều đó.
+Hai phần có giai đoạn khác nhau. Không nối thực đơn 2026 vào số bán mô phỏng 2023–2025 để tuyên bố doanh thu lịch sử hay số lượng món thực tế. Không có khóa để gán doanh số cho từng món vì nguồn CSV_DangSuDung/DataGoc không cung cấp điều đó.
 
 ## Những gì đã giữ và đã bỏ
 
 Giữ tháng/năm/quý, mã cửa hàng mô phỏng, thành phố, số đơn ba kênh, AOV ba kênh, doanh thu ba kênh, tổng đơn, tổng doanh thu, AOV tổng, phiên bản và dòng nguồn để kiểm tra. Bỏ cột `loai_du_lieu` vì tính chất dữ liệu được công bố ở README và manifest.
 
-Bỏ giá vốn, tỷ lệ giá vốn, phí nền tảng, phí nhượng quyền, lương, thuê, chi phí khác, khấu hao, lợi nhuận gộp, lợi nhuận vận hành và biên lợi nhuận. Bỏ các tham số cơ sở không cần cho danh mục cửa hàng. Không đưa thông tin vị trí giả định hoặc phân bổ món từ DataPhantich sang bộ mới.
+Bỏ giá vốn, tỷ lệ giá vốn, phí nền tảng, phí nhượng quyền, lương, thuê, chi phí khác, khấu hao, lợi nhuận gộp, lợi nhuận vận hành và biên lợi nhuận. Bỏ các tham số cơ sở không cần cho danh mục cửa hàng. Không đưa thông tin vị trí giả định hoặc phân bổ món từ CSV_DangSuDung/DataPhantich sang bộ mới.
 
 Tên các cột bị loại chỉ được liệt kê trong manifest để mô tả thay đổi; không còn giá trị chi phí hay lợi nhuận trong các CSV mới.
 
 ## Cách tạo bản thô và bản sạch
 
-1. Đọc trực tiếp hai tệp `02_KFC_TPHCM_cua_hang_mo_phong.csv` và `DULIEUTHO.csv` trong DataGoc. Bản thô mới là bản chọn cột, không phải bản sao nguyên tệp. Giữ nguyên nội dung ô được chọn, thứ tự dòng, lỗi và bản ghi trùng; chỉ bổ sung thông tin truy vết.
+1. Đọc trực tiếp hai tệp `02_KFC_TPHCM_cua_hang_mo_phong.csv` và `DULIEUTHO.csv` trong CSV_DangSuDung/DataGoc. Bản thô mới là bản chọn cột, không phải bản sao nguyên tệp. Giữ nguyên nội dung ô được chọn, thứ tự dòng, lỗi và bản ghi trùng; chỉ bổ sung thông tin truy vết.
 2. Chuẩn hóa khoảng trắng, mã cửa hàng và tên thành phố. Chuẩn hóa ngày theo quy ước hiện có của dự án: ngày có dấu `/` kiểu tháng/ngày/năm, hoặc năm/tháng/ngày; xuất ISO `YYYY-MM-DD`. Đây là quy ước của bộ nguồn, không phải suy đoán áp dụng cho mọi tệp Việt Nam.
 3. Chuyển số có ký hiệu tiền, khoảng trắng hoặc dấu phân cách sang số. Phục hồi số đơn hoặc AOV còn thiếu chỉ khi có đủ hai thành phần còn lại cùng dòng để suy ra; không tự điền doanh số ngẫu nhiên.
 4. Loại dòng rỗng, mã/ngày/phạm vi sai, số đơn âm hoặc không nguyên, AOV không hợp lệ, mã không thuộc danh mục hoặc hoạt động trước tháng mở giả định.

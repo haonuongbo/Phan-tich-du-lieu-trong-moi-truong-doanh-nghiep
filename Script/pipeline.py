@@ -191,7 +191,7 @@ def write_csv(frame, path):
 
 def run(project=ROOT):
     project = Path(project).resolve()
-    raw = project / "DataGoc"
+    raw = project / "CSV_DangSuDung/DataGoc"
     report_dir = project / "BaoCao"
     report_dir.mkdir(exist_ok=True)
     quality = {"nhan_du_lieu": LABEL, "trang_thai": "DANG_KIEM_TRA"}
@@ -209,7 +209,7 @@ def run(project=ROOT):
         quality.update(trang_thai="LOI", loi=str(error), luu_y="Không xuất mới. Đầu ra cũ (nếu có) không đại diện lần chạy này.")
         (report_dir / "chat_luong_du_lieu.json").write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
         raise
-    clean_dir, analysis_dir = project / "DataSach", project / "DataPhantich"
+    clean_dir, analysis_dir = project / "CSV_DangSuDung/DataSach", project / "CSV_DangSuDung/DataPhantich"
     clean_dir.mkdir(exist_ok=True)
     analysis_dir.mkdir(exist_ok=True)
     # Một tệp sạch duy nhất, độ hạt cửa hàng–tháng; dimension/fact chỉ là đầu ra BI.
@@ -217,18 +217,20 @@ def run(project=ROOT):
     extra_cols = [c for c in store_attributes if c == "store_id" or c not in fact]
     unified = fact.merge(store_attributes[extra_cols], on="store_id", validate="many_to_one")
     write_csv(unified, clean_dir / "DULIEUSACH.csv")
-    write_csv(pd.DataFrame(quality.pop("_nhat_ky")), report_dir / "nhat_ky_lam_sach.csv")
+    audit_csv_dir = project / "CSV_DangSuDung" / "BaoCao"
+    audit_csv_dir.mkdir(parents=True, exist_ok=True)
+    write_csv(pd.DataFrame(quality.pop("_nhat_ky")), audit_csv_dir / "nhat_ky_lam_sach.csv")
     rejected = quality.pop("_dong_loai")
     write_csv(pd.DataFrame(rejected) if rejected else pd.DataFrame(columns=["tep", "dong_csv", "ly_do"]),
-              report_dir / "dong_bi_loai.csv")
+              audit_csv_dir / "dong_bi_loai.csv")
     for name, table in tables.items():
         write_csv(table, analysis_dir / f"{name}.csv")
     comparison = pd.DataFrame([{"cot": k, **v}
                                for k, v in quality["doi_chieu_cong_thuc"].items()])
-    write_csv(comparison, report_dir / "doi_chieu_cong_thuc.csv")
+    write_csv(comparison, audit_csv_dir / "doi_chieu_cong_thuc.csv")
     manifest = {"nhan_du_lieu": LABEL, "tao_luc_UTC": datetime.now(timezone.utc).isoformat(),
         "nguon_chinh": [quality["nguon_cua_hang"], quality["nguon_van_hanh"]],
-        "quy_tac": "Chỉ đọc một CSV danh mục cửa hàng và một CSV vận hành đang có trong DataGoc; chuẩn hóa, phục hồi theo công thức, loại dòng lỗi/trùng có nhật ký; tệp sạch duy nhất là DataSach/DULIEUSACH.csv.",
+        "quy_tac": "Chỉ đọc một CSV danh mục cửa hàng và một CSV vận hành đang có trong CSV_DangSuDung/DataGoc; chuẩn hóa, phục hồi theo công thức, loại dòng lỗi/trùng có nhật ký; tệp sạch duy nhất là CSV_DangSuDung/DataSach/DULIEUSACH.csv.",
         "nguon": [{"tep": name, "sha256": hashlib.sha256((raw / name).read_bytes()).hexdigest()}
                   for name in (quality["nguon_cua_hang"], quality["nguon_van_hanh"])],
         "bang_xuat": {name: len(table) for name, table in tables.items()}}

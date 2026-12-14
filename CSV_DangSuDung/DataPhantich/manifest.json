@@ -5,7 +5,7 @@
     "Cua Hang.csv",
     "Doanh Thu.csv"
   ],
-  "quy_tac": "Chỉ đọc một CSV danh mục cửa hàng và một CSV vận hành đang có trong DataGoc; chuẩn hóa, phục hồi theo công thức, loại dòng lỗi/trùng có nhật ký; tệp sạch duy nhất là DataSach/DULIEUSACH.csv.",
+  "quy_tac": "Chỉ đọc một CSV danh mục cửa hàng và một CSV vận hành đang có trong CSV_DangSuDung/DataGoc; chuẩn hóa, phục hồi theo công thức, loại dòng lỗi/trùng có nhật ký; tệp sạch duy nhất là CSV_DangSuDung/DataSach/DULIEUSACH.csv.",
   "nguon": [
     {
       "tep": "Cua Hang.csv",

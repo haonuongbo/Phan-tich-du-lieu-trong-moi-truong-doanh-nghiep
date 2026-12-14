@@ -21,15 +21,15 @@ class CleaningTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.quality = {}
-        cls.stores, cls.fact = load_clean(ROOT / "DataGoc", cls.quality)
+        cls.stores, cls.fact = load_clean(ROOT / "CSV_DangSuDung/DataGoc", cls.quality)
         cls.tables = build_tables(cls.stores, cls.fact)
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(dir=ROOT / 'Tests')
         self.addCleanup(self.tmp.cleanup)
         self.project = Path(self.tmp.name)
-        self.raw = self.project / "DataGoc"
-        self.raw.mkdir()
+        self.raw = self.project / "CSV_DangSuDung/DataGoc"
+        self.raw.mkdir(parents=True)
         (self.project / 'Script').mkdir()
         shutil.copy2(ROOT / 'Script/gia_dinh_menu_khu_vuc.json', self.project / 'Script/gia_dinh_menu_khu_vuc.json')
         # Các kiểm thử lỗi bổ sung bắt đầu từ nguồn hợp lệ độc lập với lỗi mô phỏng.
@@ -61,12 +61,12 @@ class CleaningTests(unittest.TestCase):
 
     def test_raw_sources_unchanged_and_one_clean_file(self):
         for name in (STORE_FILE, CSV_PRIMARY):
-            shutil.copy2(ROOT / "DataGoc" / name, self.raw / name)
+            shutil.copy2(ROOT / "CSV_DangSuDung/DataGoc" / name, self.raw / name)
         before = {name: hashlib.sha256((self.raw / name).read_bytes()).hexdigest() for name in (STORE_FILE, CSV_PRIMARY)}
         (self.raw / "DULIEUTHO.xlsx").write_text("not a workbook")
         run(self.project)
-        self.assertEqual([p.name for p in (self.project / "DataSach").iterdir()], ["DULIEUSACH.csv"])
-        unified = pd.read_csv(self.project / "DataSach/DULIEUSACH.csv", encoding="utf-8-sig")
+        self.assertEqual([p.name for p in (self.project / "CSV_DangSuDung/DataSach").iterdir()], ["DULIEUSACH.csv"])
+        unified = pd.read_csv(self.project / "CSV_DangSuDung/DataSach/DULIEUSACH.csv", encoding="utf-8-sig")
         self.assertEqual(len(unified), 1464)
         self.assertTrue({"ngay_mo", "DT_tong", "AOV_co_so_VND", "ty_le_gia_von_co_so"} <= set(unified))
         for name, digest in before.items():
@@ -145,7 +145,7 @@ class CleaningTests(unittest.TestCase):
         self.edit(lambda frame: frame.drop(index=25))
         with self.assertRaises(DataQualityError):
             run(self.project)
-        self.assertFalse((self.project / "DataSach").exists())
+        self.assertFalse((self.project / "CSV_DangSuDung/DataSach").exists())
         report = json.loads((self.project / "BaoCao/chat_luong_du_lieu.json").read_text(encoding="utf-8"))
         self.assertEqual(report["trang_thai"], "LOI")
 

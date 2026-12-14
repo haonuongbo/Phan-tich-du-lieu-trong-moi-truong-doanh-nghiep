@@ -1,4 +1,4 @@
-// Tạo parameter DataFolder (Text) trỏ đến đường dẫn tuyệt đối thư mục DataPhantich.
+// Tạo parameter DataFolder (Text) trỏ đến đường dẫn tuyệt đối thư mục CSV_DangSuDung/DataPhantich.
 // Tạo Blank Query, mở Advanced Editor, dán mã này và đổi tên thành fnReadCSV.
 (TableName as text) as table =>
 let

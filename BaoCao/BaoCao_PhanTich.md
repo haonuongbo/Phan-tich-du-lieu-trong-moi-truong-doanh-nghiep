@@ -12,7 +12,7 @@ Nguồn vận hành DULIEUTHO.csv là CSV UTF-8 đúng định dạng, chuyển 
 
 ## 2. Kiến trúc và xử lý dữ liệu
 
-Pipeline đọc hai nguồn thô trong DataGoc. DataSach/DULIEUSACH.csv là một tệp sạch duy nhất, gộp vận hành và thuộc tính cửa hàng. DataPhantich chứa mô hình sao và bảng KPI dùng cho dashboard.
+Pipeline đọc hai nguồn thô trong CSV_DangSuDung/DataGoc rồi tạo CSV_DangSuDung/DataSach/DULIEUSACH.csv. Dashboard dùng DULIEUSACH.csv cho các trang vận hành; hai CSV trong CSV_DangSuDung/DataMenuMoPhong cấp dữ liệu cho trang Menu. CSV_DangSuDung/DataPhantich là đầu ra mô hình sao/KPI phục vụ Power BI.
 
 Mỗi dòng Fact_Operation là một cửa hàng trong một tháng; khóa ghép store_id + thang. Fact_Channel có thêm khóa kenh. Chiều thời gian liên tục theo ngày, quan hệ một–nhiều, lọc một chiều từ dimension sang fact.
 

@@ -5,7 +5,7 @@ Gói này cung cấp dữ liệu, Power Query, DAX và bố cục để tạo b�
 ## Nạp dữ liệu
 
 1. Chạy `Script/Main.py`; kiểm tra `BaoCao/chat_luong_du_lieu.json` có `trang_thai = DAT`.
-2. Trong Power BI Desktop, chọn **Transform data → Manage Parameters → New Parameter**. Tạo `DataFolder`, kiểu Text, giá trị là đường dẫn tuyệt đối tới **DataPhantich** của dự án này.
+2. Trong Power BI Desktop, chọn **Transform data → Manage Parameters → New Parameter**. Tạo `DataFolder`, kiểu Text, giá trị là đường dẫn tuyệt đối tới **CSV_DangSuDung/DataPhantich** của dự án này.
 3. Tạo Blank Query → Advanced Editor, dán `fnReadCSV.pq`, đặt tên query `fnReadCSV`.
 4. Tạo Blank Query khác tên `Model`, dán `Model.pq`; bỏ Enable load cho query này.
 5. Tạo bốn query: `Dim_Store` với công thức `= Model[Dim_Store]`, `Dim_Date = Model[Dim_Date]`, `Fact_Operation = Model[Fact_Operation]`, `Fact_Channel = Model[Fact_Channel]`.
@@ -44,6 +44,6 @@ Nguồn sau làm sạch gồm 2023–2025. YoY có từ 2024, CAGR/SSSG có tron
 
 Lọc năm 2025: doanh thu **146.385.764.418 VND**, **1.210.478 đơn**, **20 cửa hàng bình quân**. Không lọc năm: doanh thu toàn chuỗi **341.721.504.341 VND**, **2.875.801 đơn**. Biên vận hành xấp xỉ **12,7105%**; lợi nhuận vận hành tính lại từ tỷ lệ nguồn nên có chênh lệch làm tròn nhỏ so với cột gốc.
 
-Thử lọc tháng 1/2025 và SIM001; đối chiếu dòng trong `DataSach/DULIEUSACH.csv`. Tổng doanh thu ba kênh phải bằng Doanh thu, AOV phải là tổng doanh thu/tổng đơn. Lưu báo cáo thành `KFC_TPHCM.pbix` sau khi kiểm tra.
+Thử lọc tháng 1/2025 và SIM001; đối chiếu dòng trong `CSV_DangSuDung/DataSach/DULIEUSACH.csv`. Tổng doanh thu ba kênh phải bằng Doanh thu, AOV phải là tổng doanh thu/tổng đơn. Lưu báo cáo thành `KFC_TPHCM.pbix` sau khi kiểm tra.
 
 Tài liệu kỹ thuật: [mô hình sao](https://learn.microsoft.com/power-bi/guidance/star-schema), [bảng ngày](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables), [DATEADD](https://learn.microsoft.com/en-us/dax/dateadd-function-dax).

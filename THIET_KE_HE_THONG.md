@@ -2,15 +2,15 @@
 
 Báo cáo kỹ thuật hiện trạng: [Báo cáo kỹ thuật hệ thống phân tích doanh thu](BaoCao/BaoCao_KyThuat.md). Các sơ đồ kiến trúc chi tiết vẫn được lưu riêng tại [sơ đồ vector](BaoCao/kien_truc_chi_tiet.svg) và [ảnh sơ đồ](BaoCao/kien_truc_chi_tiet.png).
 
-Nguồn mô phỏng: bảng cửa hàng 02 và DULIEUTHO.csv, phạm vi 2023–2025. DataGoc chứa dữ liệu thô có lỗi được thêm có chủ đích; pipeline không chỉnh nguồn khi chạy.
+Nguồn mô phỏng: bảng cửa hàng 02 và DULIEUTHO.csv, phạm vi 2023–2025. CSV_DangSuDung/DataGoc chứa dữ liệu thô có lỗi được thêm có chủ đích; pipeline không chỉnh nguồn khi chạy.
 
 ```mermaid
 flowchart LR
     A[Hai CSV thô] --> B[Chuẩn hóa và phục hồi theo công thức]
     B --> C[Loại lỗi và bỏ trùng]
     C --> D[Kiểm tra khóa và độ phủ tháng]
-    D --> E[DataSach: DULIEUSACH.csv]
-    D --> F[DataPhantich: mô hình sao và KPI]
+    D --> E[CSV_DangSuDung/DataSach: DULIEUSACH.csv]
+    D --> F[CSV_DangSuDung/DataPhantich: mô hình sao và KPI]
     F --> G[Dashboard và Power BI]
     B --> H[Nhật ký sửa ô]
     C --> I[Dòng bị loại và lý do]
@@ -22,7 +22,7 @@ Một tệp DULIEUSACH.csv, độ hạt cửa hàng–tháng. Nối thuộc tín
 
 ## Làm sạch
 
-Script/cleaning.py chuẩn hóa chữ, ngày, số, phần trăm và đơn vị; phục hồi số đơn/AOV nếu đủ hai thành phần còn lại; suy năm/quý từ tháng; tính lại cột dẫn xuất. Không nội suy hoặc lấy trung bình cho chi phí thiếu. Dòng không thể phục hồi bị loại, giữ nguyên nội dung gốc ở BaoCao/dong_bi_loai.csv.
+Script/cleaning.py chuẩn hóa chữ, ngày, số, phần trăm và đơn vị; phục hồi số đơn/AOV nếu đủ hai thành phần còn lại; suy năm/quý từ tháng; tính lại cột dẫn xuất. Không nội suy hoặc lấy trung bình cho chi phí thiếu. Dòng không thể phục hồi bị loại, giữ nguyên nội dung gốc ở CSV_DangSuDung/BaoCao/dong_bi_loai.csv.
 
 Khóa trùng có cùng dữ liệu cơ sở sau chuẩn hóa được bỏ. Khóa mâu thuẫn phải xử lý nguồn trước khi xuất KPI. Thiếu cửa hàng–tháng sau loại lỗi cũng dừng xuất. Tháng mở cửa được tính là bắt đầu hoạt động, chưa có mô hình đóng cửa.
 
@@ -37,7 +37,7 @@ Khóa trùng có cùng dữ liệu cơ sở sau chuẩn hóa được bỏ. Khó
 | KPI_Thang / Quy / Nam | ky | Tổng hợp, tăng trưởng và cửa hàng bình quân |
 | KPI_CuaHang_Nam | nam + store_id | So hiệu suất từng cửa hàng |
 
-Dimension lọc một chiều tới fact. Không nối trực tiếp hai fact hoặc KPI tổng hợp vào fact. Các CSV trong DataPhantich là đầu ra phân tích, không phải nhiều bản dữ liệu sạch độc lập.
+Dimension lọc một chiều tới fact. Không nối trực tiếp hai fact hoặc KPI tổng hợp vào fact. Các CSV trong CSV_DangSuDung/DataPhantich là đầu ra phân tích, không phải nhiều bản dữ liệu sạch độc lập.
 
 ## KPI
 

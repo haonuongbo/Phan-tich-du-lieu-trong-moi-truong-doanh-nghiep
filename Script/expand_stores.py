@@ -8,7 +8,7 @@ from pipeline import (ROOT, STORE_FILE, CSV_PRIMARY, STORE_FILE_ALIASES,
 DISTRICTS = ['Quận 2','Quận 4','Quận 6','Quận 8','Quận 9','Quận 11','Quận 12','Tân Phú','Phú Nhuận','Bình Tân']
 
 def expand(project=ROOT):
-    raw=project/'DataGoc'
+    raw=project/'CSV_DangSuDung/DataGoc'
     stores,fact=load_clean(raw,{})
     store_file=resolve_source_file(raw,STORE_FILE,STORE_FILE_ALIASES)
     fact_file=resolve_source_file(raw,CSV_PRIMARY,CSV_PRIMARY_ALIASES)
