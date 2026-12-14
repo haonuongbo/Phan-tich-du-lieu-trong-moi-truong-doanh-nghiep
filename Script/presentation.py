@@ -78,7 +78,6 @@ def report_content(tables, quality):
 def generate_dashboard(tables, quality, project=ROOT):
     project = Path(project)
     payload = {"fact": json.loads(tables['Fact_Operation'].to_json(orient='records',date_format='iso')),
-               "menu": json.loads(tables['Fact_Menu'].to_json(orient='records',date_format='iso')),
                "stores": json.loads(tables['Dim_Store'].to_json(orient='records',date_format='iso'))}
     template = (project / 'Script/dashboard.html').read_text(encoding='utf-8')
     (project / 'BaoCao/dashboard.html').write_text(template.replace('__PAYLOAD__',json.dumps(payload,ensure_ascii=False).replace('</','<\\/')),encoding='utf-8')
