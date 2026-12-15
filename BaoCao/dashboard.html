@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KFC TP.HCM · Phân tích doanh thu mô phỏng</title>
+<title>KFC TP.HCM · Phân tích doanh thu</title>
 <style>
 :root{--red:#b51232;--ink:#28262b;--muted:#747077;--paper:#f6f4f1;--line:#e7e3df;--green:#21745c;--amber:#ac681a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'Segoe UI',Arial,sans-serif}
@@ -47,7 +47,7 @@ const areaLabel=value=>{const name=String(value).replace(/^Khu vực\s+/,'');ret
 const nav=document.querySelector('nav');
 if(nav){
  if(!nav.querySelector('[data-page="menuView"]'))nav.insertAdjacentHTML('beforeend','<button data-page="menuView">Menu</button>');
- if(!document.getElementById('menuView'))document.querySelector('footer').insertAdjacentHTML('beforebegin','<section class="view" id="menuView" hidden><article class="panel full"><h2>Doanh thu theo món</h2><p class="sub">Bộ dữ liệu thực hành menu; lượng bán và doanh thu theo món là mô phỏng, phân bổ từ doanh thu theo kênh.</p><div class="filters"><label>Tìm món<input id="menuSearch" type="search" placeholder="gà rán, combo, burger..." aria-label="Tìm món"></label><label>Nhóm món<select id="menuGroup" aria-label="Nhóm món"><option value="all">Tất cả nhóm</option></select></label><label>Kênh bán<select id="menuChannel" aria-label="Kênh bán"><option value="all">Tất cả kênh</option><option value="tai_quan">Tại quán</option><option value="nen_tang">Nền tảng giao hàng</option><option value="online_rieng">Online riêng</option></select></label><label>Sắp xếp<select id="menuSort" aria-label="Sắp xếp"><option value="revenue_desc">Doanh thu: cao → thấp</option><option value="revenue_asc">Doanh thu: thấp → cao</option><option value="quantity_desc">Số lượng: cao → thấp</option><option value="quantity_asc">Số lượng: thấp → cao</option><option value="name_asc">Tên món: A → Z</option></select></label></div><p class="sub" id="menuScope" aria-live="polite"></p><h2>Doanh thu theo nhóm món</h2><div id="menuGroupTable" class="table-wrap"></div><h2 style="margin-top:24px">Chi tiết menu</h2><div id="menuTable" class="table-wrap"></div></article></section><section class="view" id="areaView" hidden><article class="panel full"><h2>Phân tích khu vực</h2><p class="sub">Chưa có địa chỉ/quận cửa hàng được xác minh trong nguồn dữ liệu. Dashboard không hiển thị doanh thu theo khu vực để tránh trình bày phân loại ước tính như dữ liệu thực tế.</p></article></section>');
+ if(!document.getElementById('menuView'))document.querySelector('footer').insertAdjacentHTML('beforebegin','<section class="view" id="menuView" hidden><article class="panel full"><h2>Doanh thu theo món</h2><div class="filters"><label>Tìm món<input id="menuSearch" type="search" placeholder="gà rán, combo, burger..." aria-label="Tìm món"></label><label>Nhóm món<select id="menuGroup" aria-label="Nhóm món"><option value="all">Tất cả nhóm</option></select></label><label>Kênh bán<select id="menuChannel" aria-label="Kênh bán"><option value="all">Tất cả kênh</option><option value="tai_quan">Tại quán</option><option value="nen_tang">Nền tảng giao hàng</option><option value="online_rieng">Online riêng</option></select></label><label>Sắp xếp<select id="menuSort" aria-label="Sắp xếp"><option value="revenue_desc">Doanh thu: cao → thấp</option><option value="revenue_asc">Doanh thu: thấp → cao</option><option value="quantity_desc">Số lượng: cao → thấp</option><option value="quantity_asc">Số lượng: thấp → cao</option><option value="name_asc">Tên món: A → Z</option></select></label></div><p class="sub" id="menuScope" aria-live="polite"></p><h2>Doanh thu theo nhóm món</h2><div id="menuGroupTable" class="table-wrap"></div><h2 style="margin-top:24px">Chi tiết menu</h2><div id="menuTable" class="table-wrap"></div></article></section><section class="view" id="areaView" hidden><article class="panel full"><h2>Phân tích khu vực</h2><p class="sub">Chưa có địa chỉ/quận cửa hàng được xác minh trong nguồn dữ liệu. Dashboard không hiển thị doanh thu theo khu vực để tránh trình bày phân loại ước tính như dữ liệu thực tế.</p></article></section>');
 }
 const $=id=>document.getElementById(id), nf=(v,d=2)=>Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -115,8 +115,8 @@ function selectedMenuRows(){
 }
 function renderMenu(){
  const rows=selectedMenuRows(),quantity=sum(rows,'so_luong_mo_phong'),revenue=sum(rows,'doanh_thu_mo_phong_VND');
- if(!menuFact.length)$('menuScope').textContent='Chưa có bộ dữ liệu menu mô phỏng được nạp.';
- else $('menuScope').textContent=new Set(rows.map(r=>r.menu_id)).size+' món phù hợp · '+nf(quantity,0)+' phần mô phỏng · '+nf(revenue/1e9)+' tỷ VND doanh thu mô phỏng.';
+ if(!menuFact.length)$('menuScope').textContent='Chưa có bộ dữ liệu menu được nạp.';
+ else $('menuScope').textContent='';
  const byItem=new Map();
  rows.forEach(r=>{const info=menuInfo[r.menu_id]||{},item=byItem.get(r.menu_id)||{id:r.menu_id,name:info.ten_mon||r.menu_id,group:info.nhom_mon||'',quantity:0,revenue:0,listPrice:Number(info.gia_niem_yet_VND||r.gia_niem_yet_VND||0)};item.quantity+=Number(r.so_luong_mo_phong)||0;item.revenue+=Number(r.doanh_thu_mo_phong_VND)||0;byItem.set(r.menu_id,item);});
  const byGroup=new Map();
@@ -124,8 +124,8 @@ function renderMenu(){
  const mode=$('menuSort').value;
  const sort=(a,b)=>mode==='name_asc'?a.name.localeCompare(b.name,'vi'):mode.startsWith('quantity')?(mode==='quantity_desc'?b.quantity-a.quantity:a.quantity-b.quantity):(mode==='revenue_desc'?b.revenue-a.revenue:a.revenue-b.revenue);
  const groups=[...byGroup.values()].sort(sort),items=[...byItem.values()].sort(sort);
- $('menuGroupTable').innerHTML=table(['Nhóm món','Số lượng mô phỏng','Doanh thu mô phỏng (tỷ VND)','Tỷ trọng doanh thu'],groups.map(r=>[escapeHTML(r.name),nf(r.quantity,0),nf(r.revenue/1e9),pct(ratio(r.revenue,revenue))]));
- $('menuTable').innerHTML=table(['Món','Nhóm','Số lượng mô phỏng','Doanh thu mô phỏng (tỷ VND)','Tỷ trọng doanh thu','Giá tham khảo (VND)','Giá bán bình quân mô phỏng (VND)'],items.map(r=>[escapeHTML(r.name),escapeHTML(r.group),nf(r.quantity,0),nf(r.revenue/1e9),pct(ratio(r.revenue,revenue)),nf(r.listPrice,0),r.quantity?nf(r.revenue/r.quantity,0):'—']));
+ $('menuGroupTable').innerHTML=table(['Nhóm món','Số lượng','Doanh thu (tỷ VND)','Tỷ trọng doanh thu'],groups.map(r=>[escapeHTML(r.name),nf(r.quantity,0),nf(r.revenue/1e9),pct(ratio(r.revenue,revenue))]));
+ $('menuTable').innerHTML=table(['Món','Nhóm','Số lượng','Doanh thu (tỷ VND)','Tỷ trọng doanh thu','Giá tham khảo (VND)','Giá bán bình quân (VND)'],items.map(r=>[escapeHTML(r.name),escapeHTML(r.group),nf(r.quantity,0),nf(r.revenue/1e9),pct(ratio(r.revenue,revenue)),nf(r.listPrice,0),r.quantity?nf(r.revenue/r.quantity,0):'—']));
 }
 function render(){
  $('filterScope').textContent=`Phạm vi chung: ${new Set(selected().map(r=>r.store_id)).size} cửa hàng · ${$('year').value} · ${$('quarter').value==='all'?'cả năm':'quý '+$('quarter').value}.`;
