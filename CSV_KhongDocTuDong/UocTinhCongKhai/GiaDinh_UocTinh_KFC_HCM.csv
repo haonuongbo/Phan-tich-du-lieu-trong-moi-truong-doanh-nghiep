@@ -1,0 +1,24 @@
+﻿nhom,tham_so,gia_tri,don_vi,nguon,do_tin_cay,ghi_chu
+Toàn quốc,Doanh thu thuần KFC Việt Nam 2023,"1.830 (cơ sở, cao); 1.697 (thấp)",tỷ VND,"Vietdata qua VietnamFinance, VietTimes, VnBusiness, Thương Trường (4/2026): năm 2023 khoảng 1.830 tỷ, lỗ 23 tỷ",Trung bình,"Một bài khác gán 1.830 tỷ cho năm 2024; kịch bản thấp theo cách đọc này (2023 = 1.830 / 1,0782)."
+Toàn quốc,Tăng trưởng doanh thu 2024,"+7,82%",%,"VietnamFinance (4/2026); bài khác ghi ""gần 8%""",Trung bình,Suy ra doanh thu 2024 khoảng 1.973 tỷ.
+Toàn quốc,Tăng trưởng doanh thu 2025,+4% / +8% / +12%,%,Giả định (chưa có số công bố),Thấp,Kịch bản thấp / cơ sở / cao; số cửa hàng tăng khoảng 10%.
+Toàn quốc,Số cửa hàng bình quân năm 2023 / 2024 / 2025,185 / 209 / 230,cửa hàng,Ước tính: 218 cuối 2024 (VCCI 5/2025); cửa hàng thứ 250 khoảng giữa 2026; nhịp cấp mã KFCVN; có tính cửa hàng đóng,Trung bình,"Kịch bản thấp ×1,06, cao ×0,94. Q&Me đếm thấp hơn (145 năm 2023, 172 năm 2025)."
+TP.HCM,Hệ số năng suất cửa hàng TP.HCM,"1,00 / 1,10 / 1,20",lần,"Giả định: đô thị đông dân, thu nhập cao hơn bình quân; KFC không công bố",Thấp,
+TP.HCM,Danh sách cửa hàng,88 bản ghi (84 còn hoạt động),cửa hàng,"API công khai kfcvietnam.com.vn, lấy 15/12/2026",Cao,Ranh giới trước 1/7/2025.
+TP.HCM,Ngày mở cửa hàng mở từ 2023,nội suy theo mã KFCVN,ngày,Mốc: Emart Sala 3/11/2022; mini go! Nhơn Trạch 20/4/2023; mini go! Hòa Thành 10/10/2023; Co.opXtra Tạ Quang Bửu 15/11/2024; nhà hàng thứ 250 giữa 2026,Trung bình,Sai số khoảng ±3 tháng.
+TP.HCM,Cửa hàng có cờ shutdown,"0009, 0118 đóng trước 2023; 0058, 0113 đóng từ 1/2025",,API kfcvietnam.com.vn (cờ shutdown); ngày đóng là giả định,Thấp,Kịch bản thấp/cao đổi ngày đóng.
+Cửa hàng,Hệ số vùng,"Trung tâm 1,30; Nội thành 1,08; Ngoại vi 1,00; Huyện 0,85",lần,Giả định,Thấp,"Trung tâm: Quận 1, 3. Nội thành: Quận 4, 5, 6, 8, 10, 11, Phú Nhuận, Bình Thạnh, Tân Bình. Huyện: Hóc Môn, Củ Chi, Bình Chánh, Nhà Bè. Còn lại: Ngoại vi."
+Cửa hàng,Hệ số loại vị trí,"TTTM 0,95; Văn phòng 1,05; Gần trường 1,05; Khu dân cư 1,00",lần,Giả định,Thấp,"Gần trường: trong 1,2 km quanh 10 cụm đại học (tọa độ gần đúng)."
+Cửa hàng,Ăn chia khách,"−5% cho mỗi KFC khác trong 1,5 km",%,Giả định,Thấp,Tính lại mỗi tháng theo cửa hàng đang mở.
+Cửa hàng,Cửa hàng mới,"tháng mở 1,10; tháng 2–3: 1,05; tháng 4–12: 0,93",lần,Giả định,Thấp,
+Mùa vụ,Hệ số tháng,"T1 1,00 … T6 1,05; T7 1,06; T12 1,06; T3 0,95; T10 0,95",lần,Giả định,Thấp,Chuẩn hóa bình quân năm = 1.
+Mùa vụ,Tết Nguyên đán,"30 Tết–mùng 5: 0,55; mùng 6–10: 0,85; 10 ngày cận Tết: 1,12",lần,"Giả định; ngày Tết 22/1/2023, 10/2/2024, 29/1/2025",Thấp,"Tháng có Tết: đơn giao hàng ×1,08, AOV ×1,04. Tháng 5–11 (mùa mưa): đơn giao hàng ×1,05."
+Kênh,Tỷ trọng đơn tại quán / nền tảng / online riêng,2023: 60/29/11; 2024: 57/31/12; 2025: 54/33/13,%,Insight Asia 2026: hơn 47% đơn đồ ăn nhanh qua nền tảng giao hàng; Momentum Works: giao đồ ăn +26% năm 2024,Trung bình,"TTTM: nền tảng ×0,65, online ×0,6; cửa hàng không nhận đặt web: online = 0."
+Kênh,AOV chưa VAT 2025 (tại quán / nền tảng / online),118.000 / 142.000 / 158.000,VND/đơn,Q&Me 2025: 144.500 VND/hóa đơn; Insight Asia 2026: 135.000 VND/lượt (đã gồm VAT),Trung bình,"AOV 2023, 2024 thấp hơn khoảng 6% và 3%. Trung tâm ×1,03; huyện ×0,96; tại quán trong TTTM ×1,04."
+Chi phí,"Giá vốn (nguyên liệu, bao bì)",35%,% doanh thu,"MISA: tham chiếu 28–35%; iPOS: 44,8% doanh nghiệp F&B có chi phí nguyên liệu từ 30% giá bán",Trung bình,
+Chi phí,Phí nền tảng giao hàng,22%,% doanh thu nền tảng,"GrabFood thu 20–30% (Báo Pháp Luật, Sapo); khoảng 25% ở TP.HCM (Sài Gòn Times)",Trung bình,Giả định chuỗi lớn đàm phán được mức thấp hơn mức niêm yết.
+Chi phí,Phí nhượng quyền trả Yum!,5%,% doanh thu,Giả định; tham chiếu Yum China trả 3% doanh thu hệ thống (10-K),Thấp,Không có số công bố cho Việt Nam.
+Chi phí,Lương 2023 / 2024 / 2025,85 / 88 / 93 triệu cố định + 8% doanh thu,VND/tháng,"Lương tối thiểu vùng I 4,68 triệu (đến 6/2024), 4,96 triệu từ 7/2024 (NĐ 74/2024)",Trung bình,
+Chi phí,Thuê mặt bằng mặt phố 2023,Trung tâm 190; Nội thành 110; Ngoại vi 85; Huyện 60,triệu VND/tháng,"Giá rao batdongsan.com.vn (Q1 80–500 triệu; Q3 68–600 triệu; Gò Vấp 130 triệu cho 512 m²); CBRE Q2/2024: bán lẻ khu trung tâm gần 280 USD/m²/tháng, +18,5%",Thấp,"Tăng 4%/năm. TTTM: 12% doanh thu, tối thiểu 80 triệu."
+Chi phí,Chi phí khác,"30 triệu (+3%/năm) + 6,5% doanh thu",VND/tháng,"Giả định: điện nước, vật tư, sửa chữa, phí thanh toán, khuyến mãi đồng tài trợ trên app",Thấp,
+Chi phí,Khấu hao,50 triệu (mặt phố); 40 triệu (TTTM),VND/tháng,"Giả định: đầu tư 4–5 tỷ/cửa hàng, khấu hao 8–10 năm",Thấp,

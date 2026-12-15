@@ -1,0 +1,89 @@
+store_id,ten_cua_hang,dia_chi,thanh_pho_api,vi_do,kinh_do,dat_online_web,co_shutdown
+KFCVN0005,KFC MAXIMARK CỘNG HÒA,"Số 15/17 đường Cộng Hòa, P.4, Q.Tân Bình, TPHCM",HỒ CHÍ MINH,10.80018,106.65897,co,
+KFCVN0009,KFC CO.OPMART NGUYỄN KIỆM,"Số 571 Nguyễn Kiệm, P.09, Q.Phú Nhuận, TPHCM",HỒ CHÍ MINH,10.805506800150939,106.67859432352545,khong,true
+KFCVN0011,KFC ĐƯỜNG LÊ LAI,"Số 78 đường Lê Lai, P.Bến Thành, Q.1, TPHCM",HỒ CHÍ MINH,10.77036,106.69388,co,false
+KFCVN0012,KFC ĐƯỜNG PHẠM NGỌC THẠCH,"Số 14 đường Phạm Ngọc Thạch, P.06, Q.3, TPHCM",HỒ CHÍ MINH,10.78381,106.69508,co,
+KFCVN0015,KFC ĐƯỜNG NGÔ QUYỀN,"Số 99 đường Ngô Quyền, P.11, Q.5, TPHCM",HỒ CHÍ MINH,10.75411,106.66645,khong,
+KFCVN0016,KFC ĐƯỜNG LÊ VĂN SỸ,"Số 407C-407D đường Lê Văn Sỹ, P.12, Q.3, TPHCM",HỒ CHÍ MINH,10.78901,106.67592,co,
+KFCVN0025,KFC ĐƯỜNG LÝ THƯỜNG KIỆT,"Số 446-446A đường Lý Thường Kiệt, P.7, Q.Tân Bình, TPHCM",HỒ CHÍ MINH,10.78614,106.65398,co,
+KFCVN0028,KFC ĐƯỜNG NGÔ GIA TỰ,"Số 1-3 đường Ngô Gia Tự, P.02, Q.10, TPHCM",HỒ CHÍ MINH,10.76744,106.67425,co,
+KFCVN0034,KFC ĐƯỜNG NGUYỄN THÁI HỌC,"Số 35 đường Trịnh Văn Cấn, P.Cầu Ông Lãnh, Q.1, TPHCM",HỒ CHÍ MINH,10.76715,106.69617,co,
+KFCVN0048,KFC ĐƯỜNG ÂU CƠ,"Số 265 đường Âu Cơ, P.5, Q.11, TPHCM",HỒ CHÍ MINH,10.77507,106.64774,co,
+KFCVN0051,KFC ĐƯỜNG NGUYỄN SƠN,"Số 111 đường Nguyễn Sơn, P.Phú Thạnh, Q.Tân Phú, TPHCM",HỒ CHÍ MINH,10.78221,106.62865,co,
+KFCVN0058,KFC LOTTE HIMLAM,"Số 469 Nguyễn Hữu Thọ, P.Tân Hưng, Q.7, TPHCM",HỒ CHÍ MINH,10.740992,106.70171,khong,true
+KFCVN0063,KFC CO.OPMART NGUYỄN ẢNH THỦ,"Số 167/2 Nguyễn Ảnh Thủ, P.Trung Mỹ Tây, Q.12, TPHCM",HỒ CHÍ MINH,10.85752,106.60886,co,
+KFCVN0069,KFC ĐƯỜNG XÔ VIẾT NGHỆ TĨNH,"Số 195 Xô Viết Nghệ Tĩnh, P.17, Q.Bình Thạnh, TPHCM",HỒ CHÍ MINH,10.7994873,106.7087402,co,
+KFCVN0074,KFC BIG C AN LẠC,"Shop 05 Trung tâm thương mại Big C, 1231 Quốc lộ 1A, KP5, P.Bình Trị Đông B, Q.Bình Tân, TPHCM",HỒ CHÍ MINH,10.73089,106.60373,co,
+KFCVN0085,KFC BẾN XÓM CỦI,"Số 48-50 đường Cần Giuộc, P.13, Q.8, TPHCM",HỒ CHÍ MINH,10.74694,106.66015,co,false
+KFCVN0091,KFC ĐƯỜNG VÕ VĂN NGÂN,"Số 251 Võ Văn Ngân, P.Linh Chiểu, Q.Thủ Đức, TPHCM",THỦ ĐỨC,10.85082,106.76467,khong,
+KFCVN0105,KFC ĐƯỜNG NGUYỄN VĂN GIAI,"Số 2 đường Nguyễn Huy Tự, P.Đa Kao, Q.1, TPHCM",HỒ CHÍ MINH,10.79295,106.69724,khong,
+KFCVN0113,KFC CRESCENT MALL,"Số 101 đường Tôn Dật Tiên, P.Tân Phú, Q.7, TPHCM",HỒ CHÍ MINH,10.72929,106.71892,khong,true
+KFCVN0115,KFC CENTRAL PLAZA,"C6/27 đường Phạm Hùng, Xã Bình Hưng, H.Bình Chánh, TPHCM",HỒ CHÍ MINH,10.73362,106.67448,co,
+KFCVN0118,KFC ĐƯỜNG BÀ HOM,"Số 95 đường Bà Hom, P.13, Q.6, TPHCM",HỒ CHÍ MINH,10.75463,106.63168,khong,true
+KFCVN0123,KFC ĐƯỜNG HẬU GIANG,"Số 549-551 đường Hậu Giang, P.11, Q.6, TPHCM",HỒ CHÍ MINH,10.74809,106.63528,co,
+KFCVN0129,KFC PANDORA,"Số 1/1 đường Trường Chinh, P.Tây Thạnh, Q.Tân Phú, TPHCM",HỒ CHÍ MINH,10.8075,106.6345,co,
+KFCVN0131,KFC ĐƯỜNG LÊ VĂN VIỆT,"Số 193 đường Lê Văn Việt, P.Hiệp Phú, Q.9, TPHCM",THỦ ĐỨC,10.84456,106.78207,co,
+KFCVN0133,KFC ĐƯỜNG TRẦN NÃO,"Số 72 đường Trần Não, P.Bình An, Q.2, TPHCM",THỦ ĐỨC,10.79522,106.73083,co,
+KFCVN0138,KFC HÓC MÔN,"Số 5/41, Khu phố 5, Thị Trấn Hóc Môn, Huyện Hóc Môn, TPHCM",HCM,10.88847,106.59553,co,
+KFCVN0141,KFC AEON TÂN PHÚ,"Lô số G22 tại Tầng Trệt, Trung tâm mua sắm AEON - Tân Phú Celadon, số 30 đường Bờ Bao Tân Thắng, P.Sơn Kỳ, Q.Tân Phú, TPHCM",HỒ CHÍ MINH,10.80202,106.61801,khong,
+KFCVN0143,KFC LŨY BÁN BÍCH,"Số 1 đường Vườn Lài, P.Phú Thọ Hòa, Q.Tân Phú, TPHCM",HỒ CHÍ MINH,10.78666,106.63653,khong,
+KFCVN0147,KFC EMART GÒ VẤP,"F1-03 tầng 1, Trung tâm thương mại Emart Gò Vấp, 366 Phan Văn Trị, P.5, Q.Gò Vấp, TPHCM",HỒ CHÍ MINH,10.82344,106.69317,co,
+KFCVN0150,KFC ĐƯỜNG HUỲNH TẤN PHÁT,"719 Huỳnh Tấn Phát, P.Phú Thuận, Q.7, TPHCM",HỒ CHÍ MINH,10.73599,106.73078,co,
+KFCVN0156,KFC ĐƯỜNG NGUYỄN ẢNH THỦ,"Số 77 Nguyễn Ảnh Thủ, P.Hiệp Thành, Q.12, TPHCM",HỒ CHÍ MINH,10.88166,106.63334,co,
+KFCVN0157,KFC AEON BÌNH TÂN,"Shop G18 - Tầng trệt, Trung tâm thương mại Aeon Bình Tân, số 1 đường 17A, Khu phố 11, P.Bình Trị Đông B, Q.Bình Tân, TPHCM",HỒ CHÍ MINH,10.742788966460163,106.61217042933498,co,
+KFCVN0159,KFC Tỉnh Lộ 10,"893B đường Tỉnh Lộ 10, P.Bình Trị Đông B, Q.Bình Tân, TPHCM",HỒ CHÍ MINH,10.75716,106.60581,co,
+KFCVN0161,KFC ĐỖ XUÂN HỢP,"Số 02 Đường số 2, P.Phước Bình, Q.9, TPHCM",THỦ ĐỨC,10.82031736539779,106.77265909478105,co,
+KFCVN0162,KFC ĐƯỜNG PHẠM VĂN CHIÊU,"Số 84 Đường Phạm Văn Chiêu, P.9, Q.Gò Vấp, TPHCM",HỒ CHÍ MINH,10.84634,106.64433,co,
+KFCVN0164,KFC ĐƯỜNG HIỆP BÌNH,"Số 112 Đường Hiệp Bình, Khu phố 8, P.Hiệp Bình Chánh, Q.Thủ Đức, TPHCM",THỦ ĐỨC,10.84249,106.73121,co,
+KFCVN0165,KFC ĐUỜNG HÀ HUY GIÁP,"Số 599 Hà Huy Giáp, P.Thạnh Xuân, Q.12, TPHCM",HỒ CHÍ MINH,10.88093,106.67902,co,
+KFCVN0166,KFC CENTRE MALL CỦ CHI,"Tầng 1, Dự Án Centre Mall Củ Chi, số 1239, đường Tỉnh Lộ 8, ấp Thạnh An, Xã Trung An, Huyện Củ Chi, TPHCM",HỒ CHÍ MINH,10.98369,106.58042,co,
+KFCVN0172,KFC ESTELLA,"L4-03,04, Số 88 Song Hành (Xa Lộ Hà Nội), P.An Phú, Q.2, TPHCM",THỦ ĐỨC,10.80209,106.74824,khong,
+KFCVN0176,KFC ĐƯỜNG THỐNG NHẤT,"Số 451 Thống Nhất, P.11, Q.Gò Vấp, TPHCM",HỒ CHÍ MINH,10.84498,106.66469,co,
+KFCVN0177,KFC TÂN SƠN NHÌ,"Số 76 Hẻm 78 Đường Tân Sơn Nhì, P.Tân Sơn Nhì, Q.Tân Phú, TPHCM",HỒ CHÍ MINH,10.80217,106.63393,co,
+KFCVN0180,KFC ĐƯỜNG TÔ NGỌC VÂN,"Số 267G Tô Ngọc Vân, KP2, P.Linh Đông, Q.Thủ Đức, TPHCM",THỦ ĐỨC,10.85778,106.74905,co,
+KFCVN0182,KFC TÂN KỲ TÂN QUÝ,"756 Tân Kỳ Tân Quý, P.Bình Hưng Hòa, Q.Bình Tân, TPHCM",HỒ CHÍ MINH,10.79452,106.60356,co,
+KFCVN0183,KFC ĐƯỜNG LÂM VĂN BỀN,"Số 168 Lâm Văn Bền, khu phố 4, P.Tân Quy, Q.7, TPHCM",HỒ CHÍ MINH,10.7426,106.71581,co,
+KFCVN0194,KFC ĐƯỜNG NGUYỄN THỊ TÚ,"D6/22 Nguyễn Thị Tú, Ấp 4, Xã Vĩnh Lộc B, Huyện Bình Chánh, Thành phố Hồ Chí Minh",HỒ CHÍ MINH,10.81424,106.58152,co,
+KFCVN0199,KFC ĐƯỜNG NGUYỄN ẢNH THỦ 2,"Số 787 Nguyễn Ảnh Thủ, Phường Tân Chánh Hiệp, Quận 12, Hồ Chí Minh",HỒ CHÍ MINH,10.87688,106.62311,co,
+KFCVN0202,KFC ĐƯỜNG CÁCH MẠNG THÁNG TÁM,"Số 540 Cách Mạng Tháng Tám, Phường 11, Quận 3, Tp. HCM",HỒ CHÍ MINH,10.78571,106.66718,co,
+KFCVN0203,KFC ĐƯỜNG PHAN HUY ÍCH,"Số 102 Phan Huy Ích, Phường 15, Quận Tân Bình, Tp. HCM",HỒ CHÍ MINH,10.829740857766671,106.63266496594493,co,
+KFCVN0206,KFC ĐƯỜNG PHAN VĂN HỚN,"53/3 Ấp Tiền Lân 1, Xã Bà Điểm, Huyện Hóc Môn, TP.HCM",HỒ CHÍ MINH,10.836793867548694,106.60353163948866,co,
+KFCVN0212,KFC ĐƯỜNG NGUYỄN XÍ,"217 Nguyễn Xí, P.13, Bình Thạnh, Tp. Hồ Chí Minh",TBU,10.81835224096797,106.70487731065236,co,
+KFCVN0218,KFC Đường Âu Dương Lân,"228A-230 Âu Dương Lân, Phường 3, Quận 8, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.7442869,106.6838,co,
+KFCVN0219,KFC ĐƯỜNG HUỲNH TẤN PHÁT 2,"1899 Huỳnh Tấn Phát, Khu Phố 5, Thị Trấn Nhà Bè, Huyện Nhà Bè, Tp. Hồ Chí Minh",HỒ CHÍ MINH,10.68608,106.74277,co,false
+KFCVN0220,KFC ĐƯỜNG MINH PHỤNG,"377-377 Bis Minh Phụng, P.10, Q.11, Tp.HCM",HỒ CHÍ MINH,10.758995255655948,106.64405250271903,co,false
+KFCVN0222,KFC TÂN HÒA ĐÔNG,"78 C-D Tân Hòa Đông, Phường 14, Quận 6, Tp Hồ Chí Minh",HỒ CHÍ MINH,10.757556475781271,106.6317074701769,co,false
+KFCVN0228,KFC ĐƯỜNG NGUYỄN VĂN QUÁ,"412 Nguyễn Văn Quá, Khu phố 4, P. Đông Hưng Thuận, Quận 12, Tp. HCM",HỒ CHÍ MINH,10.837359425247772,106.62972595123114,co,false
+KFCVN0229,KFC ĐƯỜNG LIÊU BÌNH HƯƠNG,"123A Liêu Bình Hương, thôn Tân Lập, xã Tân Thông Hội, huyện Củ Chi, TP Hồ Chí Minh",HỒ CHÍ MINH,10.965038609211856,106.50432716471353,co,false
+KFCVN0230,KFC 87 ĐƯỜNG THÍCH QUẢNG ĐỨC,"87 Đường Thích Quảng Đức, Phường 4, Quận Phú Nhuận, Tp.HCM",HỒ CHÍ MINH,10.805265944473962,106.68225991540432,co,false
+KFCVN0233,KFC THISO MALL SALA,"Số 8-10 Đường Mai Chí Thọ, Phường Thủ Thiêm, Quận 2, Thành phố Hồ Chí Minh",HỒ CHÍ MINH,10.772318760234917,106.72177834055162,khong,false
+KFCVN0235,KFC TOPS MARKET ÂU CƠ,"Shop 1S7+8 Tops Market Âu Cơ, số 685 Âu Cơ, Phường Tân Thành, quận Tân Phú, Tp.HCM",TÂN PHÚ,10.792843414187756,106.63945639696384,co,false
+KFCVN0236,KFC ĐƯỜNG LÊ VĂN QUỚI,"296-304 Lê Văn Quới, Phường Bình Hưng Hòa, Quận Bình Tân, Thành phố Hồ Chí Minh",BÌNH TÂN,10.776687584718651,106.6083145543707,co,false
+KFCVN0243,KFC ĐƯỜNG NGUYỄN VĂN TĂNG,"428 Nguyễn Văn Tăng, Phường Long Thạnh Mỹ, Thành phố Thủ Đức, Hồ Chí Minh",THỦ ĐỨC,10.841603544416133,106.82736577674952,co,false
+KFCVN0248,KFC ĐƯỜNG ĐẶNG THÚC VỊNH,"253B và 253-287/1 ấp 7, Xã Đông Thạnh, Huyện Hóc Môn, TP.Hồ Chí Minh",HÓC MÔN,10.900692864841641,106.63640526585554,co,false
+KFCVN0253,KFC ĐƯỜNG NGUYỄN DUY TRINH,"672 Nguyễn Duy Trinh, Bình Trưng Đông, TP. Thủ Đức, Thành Phố Hồ Chí Minh",THỦ ĐỨC,10.789438243429178,106.77934455775807,co,false
+KFCVN0256,KFC ĐƯỜNG NGUYỄN DUY TRINH 2,"1233 Nguyễn Duy Trinh, Phường Long Trường, TP.Thủ Đức, TPHCM",HỒ CHÍ MINH,10.804645978073944,106.81547219478088,co,false
+KFCVN0257,KFC ĐƯỜNG NGUYỄN VĂN CỪ HCM,"213A Nguyễn Văn Cừ, Phường 3, Quận 5, TP.HCM",HỒ CHÍ MINH,10.760783413456634,106.68332616585367,co,false
+KFCVN0279,KFC ĐƯỜNG NGUYỄN VĂN TẠO,"560 Nguyễn Văn Tạo, Xã Long Thới, H. Nhà Bè, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.64394611852672,106.73226816594263,co,false
+KFCVN0282,KFC GIGA MALL 2,"240-242 Đường Kha Vạn Cân (nay là Đường Phạm Văn Đồng), P.Hiệp Bình Chánh, Q.Thủ Đức, TPHCM",THỦ ĐỨC,10.82768,106.72097,co,
+KFCVN0284,KFC VINCOM 3/2,"Lô L3-13, tầng 3 TTTM Vincom, Tòa nhà Vincom Plaza 3 Tháng 2, 3C Đường 3 Tháng 2, P. 11, Q. 10, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.77611,106.6807,khong,false
+KFCVN0285,KFC ĐƯỜNG LÊ VĂN LƯƠNG,"1067 Lê Văn Lương, Xã Phước Kiển, H. Nhà Bè, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.7075314721479,106.70323986566414,co,false
+KFCVN0286,KFC ĐƯỜNG LÊ QUANG ĐỊNH - HCM,"266B Lê Quang Định, P. 11, Q. Bình Thạnh, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.808838515316092,106.69462654920005,co,false
+KFCVN0288,KFC NGUYỄN THỊ ĐỊNH - HCMC,"415-417 Nguyễn Thị Định, KP1, P. Cát Lái, TP. Thủ Đức, Thành Phố Hồ Chí Minh",HỒ CHÍ MINH,10.780640939532217,106.76227969625589,co,false
+KFCVN0289,KFC COOPMART ĐƯỜNG PHẠM THẾ HIỂN,"GF-01 Tầng trệt siêu thị Co.opmart Phạm Thế Hiển, Tòa nhà Green River, Số 2225 Phạm Thế Hiển, P. 6, Q. 8, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.733694050688726,106.64379694173027,co,false
+KFCVN0291,KFC ĐƯỜNG LÊ THỊ HÀ,"296 Lê Thị Hà, Xã Tân Xuân, H. Hóc Môn, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.882413250886069,106.59883876579161,co,false
+KFCVN0296,KFC CENTRAL PREMIUM,"Tầng 1, Ô số L1-01, Trung Tâm Thương Mại Central Premium, 854 – 856 Tạ Quang Bửu, P. 5, Q. 8, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.737410732251695,106.66997665287224,co,false
+KFCVN0301,KFC ĐƯỜNG ĐỒNG ĐEN,"143 Đồng Đen, P. 11, Q. Tân Bình, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.79087888918401,106.64356642412828,co,false
+KFCVN0308,KFC VINCOM QUANG TRUNG - HCMC,"Vincom Plaza Quang Trung, Lô L1-11, Tầng 1, 190 Quang Trung, P. 10, Q. Gò Vấp, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.829483957964017,106.67268575292462,co,false
+KFCVN0315,KFC TỈNH LỘ 43,"1142 đường Tỉnh Lộ 43, phường Bình Chiểu, TP. Thủ Đức",HỒ CHÍ MINH,10.889803467412719,106.72789994192787,co,false
+KFCVN0318,KFC PHẠM VĂN NGHỊ,"60 Đ. Phạm Văn Nghị, Tân Phong, Quận 7",HỒ CHÍ MINH,10.729719438428207,106.70688549520956,co,false
+KFCVN0322,KFC ĐƯỜNG NGUYỄN BÌNH,"12/12 Ấp 3, Xã Phú Xuân, H. Nhà Bè, TP. Hồ Chí Minh",HỒ CHÍ MINH,10.67815,106.75353,co,false
+KFCVN0326,KFC ĐƯỜNG HƯƠNG LỘ 3 - HCMC,"12L – 12M, Đường CN1, Phường Tây Thạnh, TP.HCM",HỒ CHÍ MINH,10.804263,106.60939,co,false
+KFCVN0327,KFC ĐƯỜNG PHAN VĂN HỚN 2,"Xã Xuân Thới Thượng, Huyện Hóc Môn",HỒ CHÍ MINH,10.862303,106.572162,co,false
+KFCVN0328,KFC MINIGO CỦ CHI,"TL8, Hoà Phú, Củ Chi, Thành phố Hồ Chí Minh, Việt Nam",HỒ CHÍ MINH,10.9748,106.62443,co,false
+KFCVN0330,KFC ĐƯỜNG NGUYỄN THỊ TÚ 2,"60 – 62 Nguyễn Thị Tú, khu phố 1, phường Bình Hưng Hòa B, quận Bình Tân, Thành phố Hồ Chí Minh",HỒ CHÍ MINH,10.8162,106.5984,co,false
+KFCVN0332,KFC ĐƯỜNG QUỐC LỘ 50,"B2/1 Quốc Lộ 50 (Ấp 2), Xã Bình Hưng, Huyện Bình Chánh (nay là Xã Bình Hưng), Tp. Hồ Chí Minh",HỒ CHÍ MINH,10.72093,106.65541,co,false
+KFCVN0333,KFC ĐƯỜNG LÊ ĐỨC THỌ - HCMC,"183-185 Lê Đức Thọ, Phường 17, Quận Gò Vấp (nay là Phường Gò Vấp), Thành phố Hồ Chí Minh",HỒ CHÍ MINH,10.83833,106.68024,co,false
+KFCVN0336,KFC ĐƯỜNG HOÀNG DIỆU 2 - HCMC,"47 Đ. Hoàng Diệu 2, Linh Xuân, Hồ Chí Minh",HỒ CHÍ MINH,10.859215,106.762552,co,false
+KFCVN0341,KFC ĐƯỜNG LÊ VĂN DUYỆT - HCMC,"126 - 128 Lê Văn Duyệt, P. Gia Định, Tp. Hồ Chí Minh",HỒ CHÍ MINH,10.79739,106.69626,co,false
+KFCVN0347,KFC ĐƯỜNG LÊ VĂN KHƯƠNG,"471A - 471B đường Lê Văn Khương, phường Tân Thới Hiệp, Thành phố Hồ Chí Minh",HỒ CHÍ MINH,10.885185,106.648006,co,false
