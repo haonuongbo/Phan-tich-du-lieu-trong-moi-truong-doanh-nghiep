@@ -1,4 +1,4 @@
-"""Ước tính doanh thu, số đơn, chi phí và lợi nhuận từng cửa hàng KFC tại TP.HCM, 2023–2025.
+"""Ước tính doanh thu, số đơn, chi phí và lợi nhuận từng cửa hàng KFC tại TP.HCM, 2023–2025 và tháng 1–6/2026.
 
 ĐÂY LÀ SỐ ƯỚC TÍNH dựng từ nguồn công khai: báo chí tài chính, khảo sát người tiêu dùng,
 và danh sách cửa hàng trên API công khai của kfcvietnam.com.vn (lấy ngày 15/12/2026).
@@ -18,12 +18,14 @@ Chạy:  python Script/uoc_tinh_doanh_thu_kfc_hcm.py
 Đầu vào:  CSV_KhongDocTuDong/UocTinhCongKhai/Nguon_KFC_API_CuaHang_2026-12-15.csv (88 cửa hàng TP.HCM cũ)
 Đầu ra (cùng thư mục):
   Dim_CuaHang_KFC_HCM_UocTinh.csv   cửa hàng TP.HCM cũ (88 bản ghi) + khu vực, loại vị trí, ngày mở ước tính
-  ThongSo_Nam_KFC_HCM.csv           thông số theo năm (nguon_dong_van_hanh trỏ vào dòng của tệp này)
+  ThongSo_Nam_KFC_HCM.csv           thông số theo năm 2023–2026 (nguon_dong_van_hanh trỏ vào dòng của tệp này)
   KFC_HCM_UocTinh_2023_2025.csv     cửa hàng × tháng, 49 cột như DULIEUSACH.csv (kịch bản cơ sở)
   GiaDinh_UocTinh_KFC_HCM.csv       bảng giả định kèm nguồn và mức tin cậy
   TongHop_KichBan_KFC_HCM.csv       tổng năm theo kịch bản thấp / cơ sở / cao
   DoNhay_KFC_HCM_2025.csv           độ nhạy doanh thu và lợi nhuận năm 2025
   Menu_KFC_HCM_UocTinh_2023_2025.csv  cửa hàng × tháng × kênh × món (26 món), chia từ doanh thu từng kênh
+  KFC_HCM_UocTinh_2026_T1-T6.csv    tháng 1–6/2026, cùng 49 cột và cùng cách tính (kịch bản cơ sở)
+  Menu_KFC_HCM_UocTinh_2026_T1-T6.csv  số liệu theo món tháng 1–6/2026
 và BaoCao/dashboard_KFC_HCM_UocTinh.html: dashboard của dự án, chỉ chứa bộ ước tính này.
 """
 from __future__ import annotations
@@ -57,7 +59,15 @@ MOC_1830_TY = 1_830e9         # doanh thu thuần "khoảng 1.830 tỷ": Vietdat
 TANG_TRUONG_2024 = 0.0782     # doanh thu thuần 2024 +7,82% (VietnamFinance; báo khác: "gần 8%")
 # Số cửa hàng KFC toàn quốc bình quân năm. Ước tính: cuối 2024 = 218 (VCCI, 5/2025),
 # cửa hàng thứ 250 mở khoảng giữa 2026, nhịp mở mới suy từ dãy mã KFCVNxxxx.
-SO_CH_TOAN_QUOC = {2023: 185.0, 2024: 209.0, 2025: 230.0}
+SO_CH_TOAN_QUOC = {2023: 185.0, 2024: 209.0, 2025: 230.0, 2026: 250.0}
+
+# Năm 2026: mô hình chạy đủ 12 tháng để chuẩn hóa mùa vụ và cấu trúc như các năm trước, rồi chỉ xuất
+# 6 tháng đầu (kịch bản cơ sở) ra tệp riêng; bộ 2023–2025 không đổi.
+NAM_MOI, THANG_CUOI_NAM_MOI = 2026, 6
+TANG_TRUONG_2026 = 0.08       # giả định bằng kịch bản cơ sở 2025; chưa có số công bố
+TEP_2026 = 'KFC_HCM_UocTinh_2026_T1-T6.csv'
+MENU_2026 = 'Menu_KFC_HCM_UocTinh_2026_T1-T6.csv'
+CAC_NAM_THONG_SO = (*YEARS, NAM_MOI)   # các dòng của ThongSo_Nam_KFC_HCM.csv
 
 
 @dataclass(frozen=True)
@@ -84,11 +94,13 @@ def dt_toan_quoc(nam: int, kb: KichBan) -> float:
         dt *= 1 + TANG_TRUONG_2024
     if nam >= 2025:
         dt *= 1 + kb.tang_truong_2025
+    if nam >= 2026:
+        dt *= 1 + TANG_TRUONG_2026
     return dt
 
 
 # ---------------------------------------------------------------- lịch, mùa vụ, Tết
-TET = {2023: date(2023, 1, 22), 2024: date(2024, 2, 10), 2025: date(2025, 1, 29)}
+TET = {2023: date(2023, 1, 22), 2024: date(2024, 2, 10), 2025: date(2025, 1, 29), 2026: date(2026, 2, 17)}
 MUA_VU = {1: 1.00, 2: 0.97, 3: 0.95, 4: 0.99, 5: 1.00, 6: 1.05,
           7: 1.06, 8: 1.04, 9: 0.96, 10: 0.95, 11: 0.97, 12: 1.06}
 MUA_MUA = range(5, 12)  # tháng 5–11: mùa mưa, khách chuyển sang gọi giao hàng
@@ -109,10 +121,10 @@ def so_ngay(nam: int, thang: int) -> int:
     return calendar.monthrange(nam, thang)[1]
 
 
-def he_so_mua_vu() -> dict[tuple[int, int], float]:
+def he_so_mua_vu(cac_nam: tuple[int, ...] = YEARS) -> dict[tuple[int, int], float]:
     """Hệ số tháng đã chuẩn hóa: bình quân theo số ngày trong năm bằng 1."""
     out = {}
-    for nam in YEARS:
+    for nam in cac_nam:
         raw = {}
         for th in range(1, 13):
             n = so_ngay(nam, th)
@@ -313,16 +325,19 @@ TY_TRONG_DON = {            # (tại quán, nền tảng, online riêng) theo s�
     2023: (0.60, 0.29, 0.11),
     2024: (0.57, 0.31, 0.12),
     2025: (0.54, 0.33, 0.13),
+    2026: (0.51, 0.35, 0.14),   # nối xu hướng 2023–2025
 }
 AOV = {                     # VND/đơn, chưa gồm VAT: (tại quán, nền tảng, online riêng)
     2023: (111_000, 133_500, 148_500),
     2024: (114_500, 137_700, 153_300),
     2025: (118_000, 142_000, 158_000),
+    2026: (121_500, 146_300, 162_700),   # +3% như 2024–2025
 }
 TY_LE_GIA_VON = 0.35
 TY_LE_PHI_NEN_TANG = 0.22
 TY_LE_NHUONG_QUYEN = 0.05
-LUONG_CO_DINH = {2023: 85e6, 2024: 88e6, 2025: 93e6}   # VND/cửa hàng/tháng
+# VND/cửa hàng/tháng; 2026: 93 triệu × 5,31 / 4,96 (lương tối thiểu vùng I theo NĐ 293/2025, từ 1/1/2026)
+LUONG_CO_DINH = {2023: 85e6, 2024: 88e6, 2025: 93e6, 2026: 100e6}
 LUONG_BIEN_DOI = 0.08                                   # phần lương theo doanh thu
 THUE_MAT_PHO_2023 = {'Trung tâm': 190e6, 'Nội thành': 110e6, 'Ngoại vi': 85e6, 'Huyện': 60e6}
 TANG_GIA_THUE = 0.04
@@ -389,8 +404,8 @@ def thue_co_so(r, nam: int) -> float:
 
 
 # ---------------------------------------------------------------- mô hình
-def chay(dim: pd.DataFrame, kb: KichBan) -> pd.DataFrame:
-    mua_vu = he_so_mua_vu()
+def chay(dim: pd.DataFrame, kb: KichBan, cac_nam: tuple[int, ...] = YEARS) -> pd.DataFrame:
+    mua_vu = he_so_mua_vu(cac_nam)
     hcm = dim[dim['pham_vi'] == 'TP.HCM cũ']
     khac = dim[~dim['store_id'].isin(hcm['store_id'])]
     toa_do = {r.store_id: (r.vi_do, r.kinh_do) for r in dim.itertuples()}
@@ -399,7 +414,7 @@ def chay(dim: pd.DataFrame, kb: KichBan) -> pd.DataFrame:
         return ty_le_mo(r.ngay_mo, ngay_dong(r.store_id, kb), nam, thang) > 0
 
     dong = []
-    for nam in YEARS:
+    for nam in cac_nam:
         p_nam = dt_toan_quoc(nam, kb) / (SO_CH_TOAN_QUOC[nam] * kb.he_so_so_cua_hang * 12)
         ngay_nam = 366 if calendar.isleap(nam) else 365
         tam = []
@@ -454,7 +469,7 @@ def chay(dim: pd.DataFrame, kb: KichBan) -> pd.DataFrame:
                 'tong_don': sum(don), 'gia_von_VND': round(gia_von), 'phi_nen_tang_VND': round(phi_nt),
                 'phi_nhuong_quyen_VND': round(phi_nq), 'loi_nhuan_gop': None, 'LN_van_hanh_mo_hinh': None,
                 'bien_LN_van_hanh': None, 'AOV_tong': None, 'ty_trong_DT_online': None,
-                'phien_ban': PHIEN_BAN, 'nguon_dong_van_hanh': YEARS.index(nam) + 2,
+                'phien_ban': PHIEN_BAN, 'nguon_dong_van_hanh': CAC_NAM_THONG_SO.index(nam) + 2,
                 'bien_LN_gop': None, 'nguon_tep': NGUON_TEP,
                 'ngay_mo': r.ngay_mo.isoformat() if r.ngay_mo else '',
                 'don_co_so': round(kb.k_hcm * p_nam * cau_truc / aov0),
@@ -615,13 +630,31 @@ def bang_gia_dinh() -> pd.DataFrame:
         ('Menu', 'Giá niêm yết', 'Bảng giá chốt 14/12/2026, dùng cho cả 2023–2025', 'VND/món',
          'kfcvietnam.com.vn', 'Trung bình',
          'Giá các năm trước có thể thấp hơn, nên số lượng 2023–2024 có thể thấp hơn thực tế vài phần trăm.'),
+        ('Năm 2026', 'Phạm vi bộ 2026', 'Tháng 1–6/2026, kịch bản cơ sở', '',
+         'Cùng mô hình và cùng giả định với 2023–2025, trừ các dòng năm 2026 dưới đây', '',
+         'Mô hình chạy đủ 12 tháng để chuẩn hóa mùa vụ và cấu trúc cửa hàng, rồi chỉ xuất 6 tháng đầu.'),
+        ('Năm 2026', 'Tăng trưởng doanh thu KFC Việt Nam 2026', '+8%', '%',
+         'Giả định bằng kịch bản cơ sở 2025; chưa có số công bố', 'Thấp', ''),
+        ('Năm 2026', 'Số cửa hàng bình quân toàn quốc 2026', '250', 'cửa hàng',
+         'Nhà hàng thứ 250 (KFCVN0336, 47 Hoàng Diệu 2) khoảng giữa 2026', 'Trung bình',
+         'Doanh thu bình quân mỗi cửa hàng toàn quốc giảm khoảng 0,6% so với 2025.'),
+        ('Năm 2026', 'Cửa hàng TP.HCM mở trong 6 tháng đầu 2026', '7 cửa hàng: KFCVN0326, 0327, 0328, 0330, 0332, 0333, 0336',
+         'cửa hàng', 'API kfcvietnam.com.vn; ngày mở nội suy theo mã KFCVN', 'Trung bình', 'Sai số khoảng ±3 tháng.'),
+        ('Năm 2026', 'Tết Nguyên đán 2026', '17/2/2026', 'ngày', 'Âm lịch', 'Cao', 'Cùng hệ số ngày Tết như các năm trước.'),
+        ('Năm 2026', 'Tỷ trọng đơn tại quán / nền tảng / online riêng 2026', '51 / 35 / 14', '%',
+         'Nối xu hướng 2023–2025: tại quán −3 điểm, nền tảng +2 điểm, online +1 điểm mỗi năm', 'Thấp', ''),
+        ('Năm 2026', 'AOV chưa VAT 2026 (tại quán / nền tảng / online)', '121.500 / 146.300 / 162.700', 'VND/đơn',
+         '+3% so với 2025, như mức tăng 2024–2025', 'Thấp', 'Giá niêm yết dùng cho số lượng món vẫn là bảng giá 14/12/2026.'),
+        ('Năm 2026', 'Lương cố định 2026', '100 triệu + 8% doanh thu', 'VND/tháng',
+         'Lương tối thiểu vùng I 5,31 triệu từ 1/1/2026 (NĐ 293/2025), tăng 7,1% so với 4,96 triệu', 'Trung bình',
+         '93 triệu × 5,31 / 4,96, làm tròn.'),
     ]
     return pd.DataFrame(N, columns=['nhom', 'tham_so', 'gia_tri', 'don_vi', 'nguon', 'do_tin_cay', 'ghi_chu'])
 
 
 def thong_so_nam(kb: KichBan) -> pd.DataFrame:
     rows = []
-    for nam in YEARS:
+    for nam in CAC_NAM_THONG_SO:
         dt = dt_toan_quoc(nam, kb)
         so_ch = SO_CH_TOAN_QUOC[nam] * kb.he_so_so_cua_hang
         rows.append({'nam': nam, 'DT_toan_quoc_VND': round(dt), 'so_cua_hang_toan_quoc_bq': so_ch,
@@ -746,11 +779,15 @@ def main() -> None:
 
     kq = {k: chay(dim, kb) for k, kb in KICH_BAN.items()}
     f = kq['co_so']
+    # 6 tháng đầu 2026: chạy cả năm (kịch bản cơ sở) rồi giữ tháng 1–6.
+    f26 = chay(dim, KICH_BAN['co_so'], (NAM_MOI,))
+    f26 = f26[f26['thang'] < date(NAM_MOI, THANG_CUOI_NAM_MOI + 1, 1).isoformat()].reset_index(drop=True)
 
     header = pd.read_csv(CLEAN, nrows=0, encoding='utf-8-sig').columns.tolist()
     thieu = [c for c in header if c not in f.columns]
     assert not thieu, thieu
     f[header].to_csv(OUT / 'KFC_HCM_UocTinh_2023_2025.csv', index=False, encoding='utf-8-sig')
+    f26[header].to_csv(OUT / TEP_2026, index=False, encoding='utf-8-sig')
 
     kb0 = KICH_BAN['co_so']
     dim_out = dim[trong_hcm].copy()
@@ -759,6 +796,7 @@ def main() -> None:
         lambda s: 'trước 2023' if s in DONG_TRUOC_2023 else (
             kb0.ngay_dong_q7.isoformat() if s in DONG_KHONG_RO else ''))
     dim_out['co_trong_bo_uoc_tinh'] = dim_out['store_id'].isin(f['store_id']).map({True: 'có', False: 'không'})
+    dim_out['co_trong_bo_2026_T1_T6'] = dim_out['store_id'].isin(f26['store_id']).map({True: 'có', False: 'không'})
 
     def ghi_chu(s):
         return DONG_TRUOC_2023.get(s) or BAN_GHI_TRUNG.get(s) or (
@@ -768,7 +806,7 @@ def main() -> None:
     dim_cols = ['store_id', 'ten_cua_hang', 'dia_chi', 'thanh_pho_api', 'vi_do', 'kinh_do', 'pham_vi',
                 'khu_vuc_gia_dinh', 'vung_gia', 'loai_vi_tri_gia_dinh', 'truong_gan_nhat', 'km_toi_truong',
                 'dat_online_web', 'trang_thai', 'ngay_mo_uoc_tinh', 'ngay_dong_gia_dinh', 'co_trong_bo_uoc_tinh',
-                'ghi_chu']
+                'co_trong_bo_2026_T1_T6', 'ghi_chu']
     dim_out[dim_cols].to_csv(OUT / 'Dim_CuaHang_KFC_HCM_UocTinh.csv', index=False, encoding='utf-8-sig')
     thong_so_nam(kb0).to_csv(OUT / NGUON_TEP, index=False, encoding='utf-8-sig')
     bang_gia_dinh().to_csv(OUT / 'GiaDinh_UocTinh_KFC_HCM.csv', index=False, encoding='utf-8-sig')
@@ -786,6 +824,10 @@ def main() -> None:
     tong_kenh = f[list(KENH_DT.values())].to_numpy().round().sum()
     assert int(menu['doanh_thu_VND'].sum()) == int(tong_kenh), 'Doanh thu menu không khớp doanh thu kênh'
     menu.to_csv(OUT / 'Menu_KFC_HCM_UocTinh_2023_2025.csv', index=False, encoding='utf-8-sig')
+    menu26 = chia_menu(f26)
+    assert int(menu26['doanh_thu_VND'].sum()) == int(f26[list(KENH_DT.values())].to_numpy().round().sum()), \
+        'Doanh thu menu 2026 không khớp doanh thu kênh'
+    menu26.to_csv(OUT / MENU_2026, index=False, encoding='utf-8-sig')
     tao_dashboard(f, dim, menu)
 
     # Tóm tắt cho báo cáo
@@ -797,6 +839,11 @@ def main() -> None:
           .assign(DT_tong=lambda x: (x.DT_tong / 1e9).round(1), LN_van_hanh=lambda x: (x.LN_van_hanh / 1e9).round(1),
                   DT_moi_cua_hang=lambda x: (x.DT_moi_cua_hang / 1e9).round(2)).round(3).to_string())
     print(dn.to_string())
+    h1 = pd.concat([f[(f['nam'] == NAM_MOI - 1) & (f['thang'] < f'{NAM_MOI - 1}-07-01')], f26])
+    print('6 tháng đầu năm:')
+    print(h1.groupby('nam').agg(DT_ty=('DT_tong', 'sum'), LN_ty=('LN_van_hanh_mo_hinh', 'sum'),
+                                don=('tong_don', 'sum'), cua_hang=('store_id', 'nunique'))
+          .assign(DT_ty=lambda x: (x.DT_ty / 1e9).round(1), LN_ty=lambda x: (x.LN_ty / 1e9).round(1)).to_string())
 
 
 if __name__ == '__main__':
