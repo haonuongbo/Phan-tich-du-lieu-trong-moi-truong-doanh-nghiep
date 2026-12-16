@@ -23,6 +23,7 @@ Chạy:  python Script/uoc_tinh_doanh_thu_kfc_hcm.py
   GiaDinh_UocTinh_KFC_HCM.csv       bảng giả định kèm nguồn và mức tin cậy
   TongHop_KichBan_KFC_HCM.csv       tổng năm theo kịch bản thấp / cơ sở / cao
   DoNhay_KFC_HCM_2025.csv           độ nhạy doanh thu và lợi nhuận năm 2025
+  Menu_KFC_HCM_UocTinh_2023_2025.csv  cửa hàng × tháng × kênh × món (26 món), chia từ doanh thu từng kênh
 và BaoCao/dashboard_KFC_HCM_UocTinh.html: dashboard của dự án, chỉ chứa bộ ước tính này.
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -604,6 +606,15 @@ def bang_gia_dinh() -> pd.DataFrame:
          'Giả định: điện nước, vật tư, sửa chữa, phí thanh toán, khuyến mãi đồng tài trợ trên app', 'Thấp', ''),
         ('Chi phí', 'Khấu hao', '50 triệu (mặt phố); 40 triệu (TTTM)', 'VND/tháng',
          'Giả định: đầu tư 4–5 tỷ/cửa hàng, khấu hao 8–10 năm', 'Thấp', ''),
+        ('Menu', 'Cơ cấu doanh thu theo món trong từng kênh', '26 món; tỷ trọng riêng cho tại quán / nền tảng / online',
+         '% doanh thu kênh', 'Theo bộ menu 2023–2025 của dự án; KFC không công bố cơ cấu món. '
+         'Q&Me: 85% combo trong mẫu 400 hóa đơn là gà', 'Thấp',
+         'Không thêm nhiễu ngẫu nhiên; tổng doanh thu các món khớp đúng doanh thu từng kênh.'),
+        ('Menu', 'Hệ số mùa vụ theo nhóm món', 'Combo ×1,07 tháng 11–2; món phụ ×1,07 tháng 6–8', 'lần',
+         'Theo bộ menu 2023–2025 của dự án', 'Thấp', 'Chỉ đổi cơ cấu món trong tháng, không đổi doanh thu.'),
+        ('Menu', 'Giá niêm yết', 'Bảng giá chốt 14/12/2026, dùng cho cả 2023–2025', 'VND/món',
+         'kfcvietnam.com.vn', 'Trung bình',
+         'Giá các năm trước có thể thấp hơn, nên số lượng 2023–2024 có thể thấp hơn thực tế vài phần trăm.'),
     ]
     return pd.DataFrame(N, columns=['nhom', 'tham_so', 'gia_tri', 'don_vi', 'nguon', 'do_tin_cay', 'ghi_chu'])
 
@@ -624,7 +635,74 @@ def thong_so_nam(kb: KichBan) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def tao_dashboard(f: pd.DataFrame, dim: pd.DataFrame) -> None:
+# Cơ cấu món: tỷ trọng doanh thu bình quân của 26 món trong từng kênh và hệ số mùa vụ theo nhóm món,
+# lấy theo bộ menu 2023–2025 của dự án (script tạo menu trong thư mục Script). KFC không công bố cơ cấu món.
+MENU_TY_TRONG = {
+    'tai_quan': {'M001': 0.0741, 'M002': 0.0372, 'M003': 0.0212, 'M004': 0.0370, 'M005': 0.0424, 'M006': 0.0264,
+                 'M007': 0.0467, 'M008': 0.0365, 'M009': 0.0312, 'M010': 0.0574, 'M011': 0.0313, 'M012': 0.0260,
+                 'M013': 0.0365, 'M014': 0.0260, 'M015': 0.0259, 'M016': 0.0408, 'M017': 0.0525, 'M018': 0.0233,
+                 'M019': 0.0232, 'M020': 0.0234, 'M021': 0.0680, 'M022': 0.0511, 'M023': 0.0384, 'M024': 0.0384,
+                 'M025': 0.0382, 'M026': 0.0467},
+    'nen_tang': {'M001': 0.0595, 'M002': 0.0299, 'M003': 0.0171, 'M004': 0.0299, 'M005': 0.0342, 'M006': 0.0213,
+                 'M007': 0.0393, 'M008': 0.0304, 'M009': 0.0262, 'M010': 0.0479, 'M011': 0.0261, 'M012': 0.0218,
+                 'M013': 0.0305, 'M014': 0.0219, 'M015': 0.0217, 'M016': 0.0257, 'M017': 0.0329, 'M018': 0.0146,
+                 'M019': 0.0147, 'M020': 0.0147, 'M021': 0.1067, 'M022': 0.0800, 'M023': 0.0600, 'M024': 0.0601,
+                 'M025': 0.0598, 'M026': 0.0734},
+    'online_rieng': {'M001': 0.0583, 'M002': 0.0292, 'M003': 0.0166, 'M004': 0.0292, 'M005': 0.0335, 'M006': 0.0208,
+                     'M007': 0.0422, 'M008': 0.0328, 'M009': 0.0282, 'M010': 0.0517, 'M011': 0.0281, 'M012': 0.0234,
+                     'M013': 0.0328, 'M014': 0.0234, 'M015': 0.0235, 'M016': 0.0274, 'M017': 0.0353, 'M018': 0.0157,
+                     'M019': 0.0156, 'M020': 0.0157, 'M021': 0.1009, 'M022': 0.0759, 'M023': 0.0568, 'M024': 0.0568,
+                     'M025': 0.0565, 'M026': 0.0696},
+}
+MENU_NHOM = ['Burger - cơm - mì Ý', 'Combo', 'Gà rán - gà quay', 'Món phụ']
+# Hệ số theo tháng, cùng thứ tự MENU_NHOM: combo cao dịp Tết (tháng 11–2), món phụ cao mùa hè (tháng 6–8).
+MENU_MUA_VU = {
+    1: (0.971, 1.067, 0.971, 0.942), 2: (0.971, 1.067, 0.971, 0.944), 3: (1.018, 0.974, 1.021, 0.993),
+    4: (1.020, 0.973, 1.019, 0.993), 5: (1.017, 0.978, 1.016, 0.994), 6: (1.005, 0.962, 1.005, 1.074),
+    7: (1.002, 0.962, 1.006, 1.077), 8: (1.007, 0.961, 1.004, 1.073), 9: (1.016, 0.975, 1.019, 0.996),
+    10: (1.021, 0.973, 1.018, 0.992), 11: (0.970, 1.067, 0.970, 0.947), 12: (0.972, 1.067, 0.970, 0.943),
+}
+KENH_DT = {'tai_quan': 'DT_tai_quan', 'nen_tang': 'DT_nen_tang', 'online_rieng': 'DT_online_rieng'}
+
+
+def chia_menu(f: pd.DataFrame) -> pd.DataFrame:
+    """Chia doanh thu từng kênh của mỗi cửa hàng–tháng cho 26 món trong danh mục.
+
+    Không thêm nhiễu ngẫu nhiên: cơ cấu món chỉ khác nhau theo kênh và tháng. Doanh thu món làm tròn đến đồng,
+    phần dư dồn cho món có phần lẻ lớn nhất, nên tổng các món khớp đúng doanh thu kênh. Số lượng = doanh thu món
+    / giá niêm yết, làm tròn. Kênh có doanh thu 0 (cửa hàng không nhận đặt qua web) không có dòng.
+    """
+    danh_muc = pd.read_csv(MENU_DIM, encoding='utf-8-sig')
+    ma_mon = danh_muc['menu_id'].tolist()
+    gia = danh_muc['gia_niem_yet_VND'].to_numpy(dtype=float)
+    nhom = danh_muc['nhom_mon'].map({g: i for i, g in enumerate(MENU_NHOM)})
+    assert nhom.notna().all(), 'Danh mục món có nhóm chưa có hệ số mùa vụ'
+    nhom = nhom.to_numpy(dtype=int)
+    rows = []
+    for r in f.loc[:, ['thang', 'store_id', *KENH_DT.values()]].sort_values(['thang', 'store_id']).itertuples(index=False):
+        thang = pd.Timestamp(r.thang)
+        mua_vu = np.array(MENU_MUA_VU[thang.month])[nhom]
+        for kenh, cot in KENH_DT.items():
+            dt = int(round(getattr(r, cot)))
+            if dt <= 0:
+                continue
+            w = np.array([MENU_TY_TRONG[kenh][m] for m in ma_mon]) * mua_vu
+            le = dt * w / w.sum()
+            dt_mon = np.floor(le).astype(np.int64)
+            du = dt - int(dt_mon.sum())
+            if du > 0:
+                dt_mon[np.argsort(-(le - dt_mon))[:du]] += 1
+            sl = np.where(dt_mon > 0, np.maximum(1, np.round(dt_mon / gia)), 0).astype(np.int64)
+            for i, m in enumerate(ma_mon):
+                rows.append((thang.strftime('%Y-%m-%d'), thang.year, (thang.month - 1) // 3 + 1, r.store_id, kenh, m,
+                             int(sl[i]), int(gia[i]), round(dt_mon[i] / sl[i], 2) if sl[i] else float(gia[i]),
+                             int(dt_mon[i]), round(dt_mon[i] / dt, 8)))
+    return pd.DataFrame(rows, columns=['thang', 'nam', 'quy', 'store_id', 'kenh', 'menu_id', 'so_luong',
+                                       'gia_niem_yet_VND', 'gia_ban_binh_quan_VND', 'doanh_thu_VND',
+                                       'ty_trong_doanh_thu_kenh'])
+
+
+def tao_dashboard(f: pd.DataFrame, dim: pd.DataFrame, menu: pd.DataFrame) -> None:
     cols = ['thang', 'nam', 'quy', 'store_id', 'luong_VND', 'thue_VND', 'khac_VND', 'khau_hao_VND',
             'DT_tai_quan', 'DT_nen_tang', 'DT_online_rieng', 'DT_tong', 'tong_don', 'gia_von_VND',
             'phi_nen_tang_VND', 'phi_nhuong_quyen_VND', 'loi_nhuan_gop', 'LN_van_hanh_mo_hinh', 'bien_LN_van_hanh']
@@ -634,21 +712,22 @@ def tao_dashboard(f: pd.DataFrame, dim: pd.DataFrame) -> None:
     assert not stores['store_id'].duplicated().any()
     payload = {'fact': json.loads(fact.to_json(orient='records', date_format='iso')),
                'stores': json.loads(stores.to_json(orient='records')),
-               'menuFact': [],
+               # Dạng cột–dòng để file nhẹ hơn (khoảng 180 nghìn dòng); trang Menu đổi lại thành danh sách bản ghi.
+               'menuFact': {'cot': menu.columns.tolist(), 'dong': json.loads(menu.to_json(orient='values'))},
                'menuDim': json.loads(pd.read_csv(MENU_DIM).to_json(orient='records'))}
     html = TEMPLATE.read_text(encoding='utf-8')
+    assert html.count('menuFact=payload.menuFact||[]') == 1
     for cu, moi in [
         ('<title>KFC TP.HCM · Phân tích doanh thu</title>', '<title>KFC TP.HCM · Ước tính từ nguồn công khai</title>'),
+        ('menuFact=payload.menuFact||[]',
+         'menuFact=(m=>Array.isArray(m)?m:m.dong.map(d=>Object.fromEntries(m.cot.map((c,i)=>[c,d[i]]))))'
+         '(payload.menuFact||[])'),
         ("'Khu vực Quận 1':'Q1',", "'Khu vực Quận 1':'Q1','Khu vực Hóc Môn':'HM','Khu vực Củ Chi':'CC',"
                                    "'Khu vực Bình Chánh':'BC','Khu vực Nhà Bè':'NB',"),
         # Bốn huyện ngoại thành hiển thị "Huyện …" thay vì "Quận …"
         ("return name.startsWith('Quận ')?name:'Quận '+name;",
          "return name.startsWith('Quận ')?name:(['Hóc Môn','Củ Chi','Bình Chánh','Nhà Bè','Cần Giờ'].includes(name)"
          "?'Huyện ':'Quận ')+name;"),
-        ('<body>', '<body><div style="background:#fff4e5;color:#7a3e00;padding:8px 16px;font:14px/1.4 '
-                   'system-ui,sans-serif;border-bottom:1px solid #f0c890">Bộ số liệu <b>ước tính</b> từ nguồn công '
-                   'khai (' + PHIEN_BAN + '), không phải số liệu bán hàng thật của KFC. Giả định và nguồn: '
-                   'CSV_KhongDocTuDong/UocTinhCongKhai.</div>'),
     ]:
         assert html.count(cu) >= 1, cu
         html = html.replace(cu, moi, 1)
@@ -703,7 +782,11 @@ def main() -> None:
     tong.round(4).to_csv(OUT / 'TongHop_KichBan_KFC_HCM.csv', index=False, encoding='utf-8-sig')
     dn = do_nhay(dim, f)
     dn.to_csv(OUT / 'DoNhay_KFC_HCM_2025.csv', index=False, encoding='utf-8-sig')
-    tao_dashboard(f, dim)
+    menu = chia_menu(f)
+    tong_kenh = f[list(KENH_DT.values())].to_numpy().round().sum()
+    assert int(menu['doanh_thu_VND'].sum()) == int(tong_kenh), 'Doanh thu menu không khớp doanh thu kênh'
+    menu.to_csv(OUT / 'Menu_KFC_HCM_UocTinh_2023_2025.csv', index=False, encoding='utf-8-sig')
+    tao_dashboard(f, dim, menu)
 
     # Tóm tắt cho báo cáo
     hcm = dim[dim['pham_vi'] == 'TP.HCM cũ']

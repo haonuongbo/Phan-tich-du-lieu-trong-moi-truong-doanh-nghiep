@@ -100,6 +100,12 @@ def generate_dashboard(project=ROOT):
         raise ValueError('Thông tin cửa hàng không nhất quán giữa các tháng trong DULIEUSACH.csv.')
     menu_dir = project / 'CSV_DangSuDung' / 'DataMenuMoPhong'
     menu_fact = pd.read_csv(menu_dir / 'Fact_Menu_Thang_MoPhong.csv')
+    # Dashboard dùng tên cột ngắn cho dữ liệu món; tên cột trong tệp có thể dài hơn nhưng cùng phần đầu.
+    short_names = {'so_luong': 'so_luong', 'gia_ban_binh_quan': 'gia_ban_binh_quan_VND',
+                   'doanh_thu': 'doanh_thu_VND', 'ty_trong_doanh_thu_kenh': 'ty_trong_doanh_thu_kenh'}
+    menu_fact = menu_fact.rename(columns=lambda c: next((v for k, v in short_names.items() if c.startswith(k)), c))
+    if menu_fact.columns.duplicated().any():
+        raise ValueError('Tệp menu có hai cột trùng tên sau khi rút gọn tên cột cho dashboard.')
     menu_dim = pd.read_csv(menu_dir / 'Dim_Menu_MoPhong.csv')
     payload = {"fact": json.loads(fact.to_json(orient='records',date_format='iso')),
                "stores": json.loads(stores.to_json(orient='records',date_format='iso')),
